@@ -27,9 +27,10 @@ describe('UpdateUserForm', () => {
     fixture = TestBed.createComponent(UpdateUserForm);
     component = fixture.componentInstance;
     fixture.detectChanges();
-    httpTesting.expectOne('/api/auth/me').flush({
+    httpTesting.expectOne('/api/profile/me').flush({
       id: 'user-id',
       login: 'person',
+      email: 'person@example.com',
       userName: 'Person',
       surname: 'Example',
       city: 'Helsinki',
@@ -44,15 +45,11 @@ describe('UpdateUserForm', () => {
     httpTesting.verify();
   });
 
-  it('immediately explains an email that does not match the signed-in account', () => {
-    const emailControl = component.updateForm.controls.Email;
-    emailControl.setValue('other@example.com');
-    emailControl.markAsDirty();
+  it('does not request the account email in the profile update form', () => {
     fixture.detectChanges();
 
-    expect(fixture.nativeElement.textContent).toContain(
-      'Enter the email for the signed-in account (person@example.com).'
-    );
+    expect(component.updateForm.contains('Email')).toBe(false);
+    expect(fixture.nativeElement.querySelector('input[type="email"]')).toBeNull();
   });
 
   it('shows all missing required reasons after an invalid submit attempt', () => {
@@ -60,7 +57,6 @@ describe('UpdateUserForm', () => {
     fixture.detectChanges();
 
     const text = fixture.nativeElement.textContent;
-    expect(text).toContain('Enter your account email.');
     expect(text).toContain('Enter your current password.');
     expect(text).toContain('Enter at least one profile change.');
   });
@@ -69,6 +65,7 @@ describe('UpdateUserForm', () => {
     const text = fixture.nativeElement.textContent;
 
     expect(text).toContain('person');
+    expect(text).toContain('person@example.com');
     expect(text).toContain('Person');
     expect(text).toContain('Example');
     expect(text).toContain('Helsinki');

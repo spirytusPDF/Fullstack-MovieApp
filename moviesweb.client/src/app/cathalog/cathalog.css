@@ -73,3 +73,35 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.unpublishedSection {
+  margin: 48px auto 0;
+  padding-top: 32px;
+  border-top: 2px dashed #ffb3c6;
+}
+
+.unpublishedMovie {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.publishButton {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 20px;
+  background: #d85a8a;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.publishButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.errorMessage {
+  color: #b42318;
+  text-align: center;
+}

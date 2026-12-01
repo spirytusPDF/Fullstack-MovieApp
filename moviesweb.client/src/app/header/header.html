@@ -39,9 +39,10 @@
       @if (user()) {
         @if (!isMinimalHeaderPage) {
           <a class="header-button" routerLink="/sessions">Sessions</a>
-          @if (isAdmin()) {
-            <button (click)="openAddMovieModal()">Add a movie</button>
-          }
+          <button (click)="openAddMovieModal()">Add a movie</button>
+        }
+        @if (isAdmin) {
+          <a class="header-button" routerLink="/admin/users">Manage users</a>
         }
         <a class="header-button user-name" routerLink="/updateUser" aria-label="Update account">
           👤 {{ user()?.login }}

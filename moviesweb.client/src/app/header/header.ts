@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../services/auth-service';
 import { Router, RouterLink } from '@angular/router';
@@ -19,7 +19,9 @@ export class Header {
   private authService = inject(AuthService);
   private movieService = inject(MovieService);
   user = this.authService.currentUser;
-  isAdmin = computed(() => this.user()?.roles.includes('Admin') ?? false);
+  get isAdmin(): boolean {
+    return this.user()?.roles.includes('Admin') ?? false;
+  }
   get isMinimalHeaderPage(): boolean {
     const matchOptions = {
       paths: 'exact' as const,
@@ -28,7 +30,8 @@ export class Header {
       matrixParams: 'ignored' as const,
     };
     return this.router.isActive('/sessions', matchOptions)
-      || this.router.isActive('/updateUser', matchOptions);
+      || this.router.isActive('/updateUser', matchOptions)
+      || this.router.isActive('/admin/users', matchOptions);
   }
   searchQuery = '';
   searchField: MovieSearchField = 'Key';

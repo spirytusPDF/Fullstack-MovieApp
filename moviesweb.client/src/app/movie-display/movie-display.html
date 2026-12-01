@@ -24,7 +24,7 @@
         </div>
 
         <div class="movieInfo">
-          @if (isEditing() && isAdmin()) {
+          @if (isEditing() && canManageMovies()) {
             <h1 class="movieTitle">{{ currentMovie.title }}</h1>
             <form [formGroup]="editForm" (ngSubmit)="saveMovie()" class="editForm commentForm">
               <label>
@@ -84,33 +84,39 @@
             </div>
             <p class="movieDescription">{{ currentMovie.description }}</p>
             <div class="actionRow">
-              <a
-                class="btn btnSecondary"
-                [routerLink]="['/sessions']"
-                [queryParams]="{ movieId: currentMovie.id, movieTitle: currentMovie.title }">
-                Sessions
-              </a>
+              @if (currentMovie.isPublished) {
+                <a
+                  class="btn btnSecondary"
+                  [routerLink]="['/sessions']"
+                  [queryParams]="{ movieId: currentMovie.id, movieTitle: currentMovie.title }">
+                  Sessions
+                </a>
+              }
               @if (currentMovie.movieUrl) {
                 <a [href]="currentMovie.movieUrl" target="_blank" rel="noopener noreferrer" class="btn btnWatch">
                   Watch movie
                 </a>
               }
-              @if (isAdmin()) {
+              @if (canManageMovies()) {
                 <div class="adminActions">
-                  <a
-                    class="btn btnEdit"
-                    [routerLink]="['/newSession', currentMovie.id]"
-                    [queryParams]="{ movieTitle: currentMovie.title }">
-                    Add session
-                  </a>
                   <button class="btn btnEdit" type="button" (click)="startEditing()">Change</button>
-                  <button
-                    class="btn btnDelete"
-                    type="button"
-                    [disabled]="isDeletingMovie()"
-                    (click)="deleteMovie()">
-                    {{ isDeletingMovie() ? 'Deleting...' : 'Delete movie' }}
-                  </button>
+                  @if (isAdmin()) {
+                    @if (currentMovie.isPublished) {
+                      <a
+                        class="btn btnEdit"
+                        [routerLink]="['/newSession', currentMovie.id]"
+                        [queryParams]="{ movieTitle: currentMovie.title }">
+                        Add session
+                      </a>
+                    }
+                    <button
+                      class="btn btnDelete"
+                      type="button"
+                      [disabled]="isDeletingMovie()"
+                      (click)="deleteMovie()">
+                      {{ isDeletingMovie() ? 'Deleting...' : 'Delete movie' }}
+                    </button>
+                  }
                 </div>
               }
             </div>
@@ -121,60 +127,62 @@
         <p class="errorMessage">{{ deleteMovieError() }}</p>
       }
 
-      <div class="commentsSection">
-        <div class="commentsHeader">
-          <h2 class="commentsTitle">Comments</h2>
-          <span class="commentsCount">{{ currentMovie.movieComments?.length || 0 }}</span>
-        </div>
-
-        <form [formGroup]="commentForm" (ngSubmit)="submitComment()" class="commentForm">
-          <input
-            class="commentInput"
-            type="text"
-            maxlength="50"
-            formControlName="title"
-            placeholder="Comment title" />
-          <textarea
-            class="commentInput"
-            maxlength="250"
-            placeholder="Leave your comment..."
-            rows="3"
-            formControlName="text"></textarea>
-          @if (commentError()) {
-            <p class="errorMessage">{{ commentError() }}</p>
-          }
-          <div class="formActions">
-            <button class="btn btnPrimary" type="submit" [disabled]="isSubmittingComment() || commentForm.invalid">
-              {{ isSubmittingComment() ? 'Sending...' : 'Send' }}
-            </button>
+      @if (currentMovie.isPublished) {
+        <div class="commentsSection">
+          <div class="commentsHeader">
+            <h2 class="commentsTitle">Comments</h2>
+            <span class="commentsCount">{{ currentMovie.movieComments?.length || 0 }}</span>
           </div>
-        </form>
 
-        <div class="commentsList">
-          @if (currentMovie.movieComments?.length) {
-            @for (comment of currentMovie.movieComments; track comment.id) {
-              <div class="commentItem">
-                <div class="commentUser">{{ comment.userLogin || 'Anonymous' }} · {{ comment.title }}</div>
-                <div class="commentText">{{ comment.text }}</div>
-                @if (canDeleteComment(comment)) {
-                  <button
-                    class="btn btnDelete"
-                    type="button"
-                    [disabled]="deletingCommentId() !== null"
-                    (click)="deleteComment(comment.id)">
-                    {{ deletingCommentId() === comment.id ? 'Deleting...' : 'Delete' }}
-                  </button>
-                }
-              </div>
+          <form [formGroup]="commentForm" (ngSubmit)="submitComment()" class="commentForm">
+            <input
+              class="commentInput"
+              type="text"
+              maxlength="50"
+              formControlName="title"
+              placeholder="Comment title" />
+            <textarea
+              class="commentInput"
+              maxlength="250"
+              placeholder="Leave your comment..."
+              rows="3"
+              formControlName="text"></textarea>
+            @if (commentError()) {
+              <p class="errorMessage">{{ commentError() }}</p>
             }
-          } @else {
-            <p class="noComments">No comments yet. Be the first one!</p>
+            <div class="formActions">
+              <button class="btn btnPrimary" type="submit" [disabled]="isSubmittingComment() || commentForm.invalid">
+                {{ isSubmittingComment() ? 'Sending...' : 'Send' }}
+              </button>
+            </div>
+          </form>
+
+          <div class="commentsList">
+            @if (currentMovie.movieComments?.length) {
+              @for (comment of currentMovie.movieComments; track comment.id) {
+                <div class="commentItem">
+                  <div class="commentUser">{{ comment.userLogin || 'Anonymous' }} · {{ comment.title }}</div>
+                  <div class="commentText">{{ comment.text }}</div>
+                  @if (canDeleteComment(comment)) {
+                    <button
+                      class="btn btnDelete"
+                      type="button"
+                      [disabled]="deletingCommentId() !== null"
+                      (click)="deleteComment(comment.id)">
+                      {{ deletingCommentId() === comment.id ? 'Deleting...' : 'Delete' }}
+                    </button>
+                  }
+                </div>
+              }
+            } @else {
+              <p class="noComments">No comments yet. Be the first one!</p>
+            }
+          </div>
+          @if (deleteCommentError()) {
+            <p class="errorMessage">{{ deleteCommentError() }}</p>
           }
         </div>
-        @if (deleteCommentError()) {
-          <p class="errorMessage">{{ deleteCommentError() }}</p>
-        }
-      </div>
+      }
     </div>
   }
 </div>

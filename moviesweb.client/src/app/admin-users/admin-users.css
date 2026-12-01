@@ -1,0 +1,245 @@
+.admin-users {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  color: #5a4b51;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.admin-users-heading h1,
+.admin-users h2 {
+  margin: 0;
+  color: #d85a8a;
+}
+
+.admin-users-heading p {
+  margin: 8px 0 24px;
+  color: #8c6b75;
+}
+
+.user-filters {
+  display: flex;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 18px;
+  border: 1px solid #ffd6e5;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.user-filters label,
+.management-actions label {
+  display: grid;
+  gap: 6px;
+  color: #7a4a58;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.admin-users input,
+.admin-users select {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid #ffccd5;
+  border-radius: 10px;
+  background: #fff;
+  color: #5a4b51;
+  font: inherit;
+}
+
+.admin-users button {
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: #ff85a2;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-users button:disabled {
+  cursor: not-allowed;
+  opacity: 0.58;
+}
+
+.admin-users .secondary-button {
+  border: 1px solid #ffc2d4;
+  background: #fff;
+  color: #d85a8a;
+}
+
+.admin-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.8fr);
+  align-items: start;
+  gap: 20px;
+}
+
+.user-list-panel,
+.user-details-panel {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #ffd6e5;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(255, 182, 193, 0.16);
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.list-heading span {
+  color: #8c6b75;
+  font-size: 0.9rem;
+}
+
+.user-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.admin-users th,
+.admin-users td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #ffe2eb;
+  vertical-align: middle;
+}
+
+.admin-users th {
+  color: #7a4a58;
+  font-size: 0.85rem;
+}
+
+.admin-users td {
+  overflow-wrap: anywhere;
+}
+
+.admin-users .selected-row {
+  background: #fff5f8;
+}
+
+.admin-users .view-button {
+  min-height: 34px;
+  padding: 6px 12px;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 12px;
+  background: #e7f6ec;
+  color: #26734d;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.status-badge.blocked {
+  background: #ffebee;
+  color: #b4233b;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+.user-details {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.user-details div {
+  padding-bottom: 9px;
+  border-bottom: 1px solid #ffe2eb;
+}
+
+.user-details dt {
+  color: #8c6b75;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.user-details dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.management-actions {
+  display: grid;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.role-action {
+  display: flex;
+  gap: 8px;
+}
+
+.role-action select {
+  min-width: 0;
+  flex: 1;
+}
+
+.block-button {
+  background: #b4233b !important;
+}
+
+.admin-users .remove-role-button {
+  border: 1px solid #ffc2d4;
+  background: #fff;
+  color: #b4233b;
+}
+
+.admin-users .unblock-button {
+  background: #26734d !important;
+}
+
+.admin-error {
+  color: #b4233b;
+}
+
+.admin-success {
+  color: #26734d;
+}
+
+.empty-state {
+  color: #8c6b75;
+}
+
+@media (max-width: 850px) {
+  .admin-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .admin-users {
+    padding: 24px 14px;
+  }
+
+  .user-filters {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .pagination {
+    gap: 8px;
+  }
+}

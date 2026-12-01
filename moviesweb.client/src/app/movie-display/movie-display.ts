@@ -20,6 +20,10 @@ export class MovieDisplay implements OnInit {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
   isAdmin = computed(() => this.authService.currentUser()?.roles.includes('Admin') ?? false);
+  canManageMovies = computed(() => {
+    const roles = this.authService.currentUser()?.roles ?? [];
+    return roles.includes('Admin') || roles.includes('Manager');
+  });
   canDeleteComment(comment: CommentResponse): boolean {
     const user = this.authService.currentUser();
     return !!user && (

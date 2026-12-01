@@ -10,6 +10,7 @@ import { AddMovieForm } from './add-movie-form/add-movie-form';
 import { AddSessionForm } from './add-session-form/add-session-form';
 import { AuthService } from './services/auth-service';
 import { UpdateUserForm } from './update-user-form/update-user-form';
+import { AdminUsers } from './admin-users/admin-users';
 
 const requireAuth: CanActivateFn = () => {
   const authService = inject(AuthService);
@@ -41,8 +42,9 @@ export const routes: Routes = [
   { path: 'register', component: RegisterForm },
   { path: 'login', component: LoginForm },
   { path: 'updateUser', component: UpdateUserForm, canActivate: [requireAuth] },
+  { path: 'admin/users', component: AdminUsers, canActivate: [requireAdmin] },
   { path: 'all', component: Cathalog, canActivate: [requireAuth] },
-  { path: 'newMovie', component: AddMovieForm, canActivate: [requireAdmin] },
+  { path: 'newMovie', component: AddMovieForm, canActivate: [requireAuth] },
   { path: 'newSession/:movieId', component: AddSessionForm, canActivate: [requireAdmin] },
   { path: 'sessions', component: SessionDisplay, canActivate: [requireAuth] },
   { path: ':id', component: MovieDisplay, canActivate: [requireAuth] },

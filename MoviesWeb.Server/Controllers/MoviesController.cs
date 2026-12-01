@@ -24,13 +24,17 @@ namespace MoviesWeb.Server.Controllers
         public async Task<ActionResult<MovieResponseDTO>> GetOneAsync(int id)
         {
             var movie = await _movieService.GetMovieAsync(id);
-            if (movie == null) return NotFound("No movie found");
+            if (movie == null || (!movie.IsPublished && !CanManageUnpublishedMovies()))
+                return NotFound("No movie found");
             else return Ok(movie);
         }
         [Authorize]
         [HttpGet("view")]
         public async Task<ActionResult<List<MovieResponseDTO>>> GetMoviesAsync([FromQuery] MovieParamsContract parameters)
         {
+            if (!CanManageUnpublishedMovies() || parameters.IsPublished is null)
+                parameters.IsPublished = true;
+
             var parametersDto = _mapper.Map<MovieParamsDTO>(parameters);
 
             var (items, totalCount) = await movieService.GetMoviesAsync(parametersDto);
@@ -47,7 +51,7 @@ namespace MoviesWeb.Server.Controllers
 
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize]
         [HttpPost("newMovie")]
         public async Task<IActionResult> AddMovie([FromBody]AddMovieContract contract)
         {
@@ -55,11 +59,22 @@ namespace MoviesWeb.Server.Controllers
             if(!valid.IsValid) return BadRequest(valid.Errors);
             var dto = _mapper.Map<MovieCreateDTO>(contract);
             var res = await _movieService.AddMovieAsync(dto);
-            if (!res.IsSucces) return StatusCode(500,res.Message);
+            if (!res.IsSucces ) return StatusCode(500,res.Message);
+            else return Ok();
+        }
+        [Authorize(Roles = "Admin, Manager")]
+        [HttpPost("publish/{id:int:min(1)}")]
+        public async Task<IActionResult> PublishMovie([FromRoute] int id)
+        {
+            if (await _movieService.GetMovieAsync(id) is null)
+                return NotFound("No movie found");
+
+            var res = await _movieService.PublishMovie(id);
+            if (!res.IsSucces) return StatusCode(500, res.Message);
             else return Ok();
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin, Manager")]
         [HttpPost("update/{id:int:min(1)}")]
         public async Task<IActionResult> Update([FromBody] UpdateMovieContract contract, [FromRoute] int id)
         {
@@ -80,5 +95,8 @@ namespace MoviesWeb.Server.Controllers
             if (!res.IsSucces) return StatusCode(500, res.Message);
             else return Ok();
         }
+
+        private bool CanManageUnpublishedMovies() =>
+            User.IsInRole("Admin") || User.IsInRole("Manager");
     }
 }

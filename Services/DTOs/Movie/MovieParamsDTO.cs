@@ -14,6 +14,7 @@ namespace Services.DTOs.Movie
         public string? Key { get; set; }
         public double? Rating { get; set; }
         public string? Sort { get; set; }
+        public bool? IsPublished { get; set; }
 
         public int? Page { get; set; }
         public int? PageSize { get; set; }

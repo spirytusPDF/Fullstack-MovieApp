@@ -17,6 +17,7 @@ namespace Services.DTOs.Movie
         public string Duration { get; set; }
         public string? PosterUrl { get; set; }
         public string? MovieUrl { get; set; }
+        public bool IsPublished { get; set; }
 
         public List<CommentResponseDTO>? MovieComments { get; set; }
     }

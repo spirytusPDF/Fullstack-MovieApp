@@ -1,13 +1,14 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Observable, finalize, of, tap } from 'rxjs';
-import { AuthResponse, UserLogin, UserProfile, UserRegister, UserResponse, UserUpdate } from '../../DTOs/user.models';
+import { AuthResponse, PasswordUpdate, UserLogin, UserProfile, UserRegister, UserResponse, UserUpdate } from '../../DTOs/user.models';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private readonly apiUrl = '/api/auth';
+  private readonly profileApiUrl = '/api/profile';
   private readonly tokenStorageKey = 'movies.auth.token';
   private readonly loginOverrideStoragePrefix = 'movies.auth.login.';
   currentUser = signal<UserResponse | null>(null);
@@ -25,11 +26,11 @@ export class AuthService {
   }
 
   getCurrentProfile(): Observable<UserProfile> {
-    return this.http.get<UserProfile>(`${this.apiUrl}/me`);
+    return this.http.get<UserProfile>(`${this.profileApiUrl}/me`);
   }
 
   updateAccount(contract: UserUpdate): Observable<void> {
-    return this.http.put<void>(`${this.apiUrl}/update`, contract).pipe(
+    return this.http.put<void>(`${this.profileApiUrl}/update`, contract).pipe(
       tap(() => {
         const user = this.currentUser();
         if (user && contract.NewLogin) {
@@ -40,8 +41,12 @@ export class AuthService {
     );
   }
 
+  changePassword(contract: PasswordUpdate): Observable<void> {
+    return this.http.put<void>(`${this.profileApiUrl}/newpassword`, contract);
+  }
+
   deleteAccount(contract: UserLogin): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/delete`, { body: contract }).pipe(
+    return this.http.delete<void>(`${this.profileApiUrl}/delete`, { body: contract }).pipe(
       tap(() => this.clearSession())
     );
   }

@@ -14,7 +14,13 @@ namespace Services
         public async Task<UserResponseDTO?> GetUserProfileAsync(Guid userId)
         {
             var user = await _userManager.FindByIdAsync(userId.ToString());
-            return user is null ? null : _mapper.Map<UserResponseDTO>(user);
+            if (user is null) return null;
+
+            var profile = _mapper.Map<UserResponseDTO>(user);
+            profile.Email = user.Email;
+            profile.Roles = (await _userManager.GetRolesAsync(user)).ToArray();
+            profile.IsBlocked = user.LockoutEnd > DateTimeOffset.UtcNow;
+            return profile;
         }
         
         public async Task<AuthResult> RegisterUserAsync(UserRegisterDTO userDto, string password)
@@ -30,7 +36,7 @@ namespace Services
 
                 return new AuthResult()
                 {
-                    Succes = false,
+                    Success = false,
                     Errors = ["Email already exists"]
                 };
             }
@@ -42,7 +48,7 @@ namespace Services
                 {
                     return new AuthResult
                     {
-                        Succes = false,
+                        Success = false,
                         UserId = user.Id.ToString(),
                         Errors = roleResult.Errors.Select(error => error.Description).ToArray()
                     };
@@ -52,7 +58,7 @@ namespace Services
 
                 return new AuthResult
                 {
-                    Succes = true,
+                    Success = true,
                     Token = token.Token,
                     ExpirationTime = token.ExpirationTime,
                     UserId = user.Id.ToString(),
@@ -64,7 +70,7 @@ namespace Services
             {
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = result.Errors.Select(e=>e.Description).ToArray()
                 };
@@ -78,7 +84,7 @@ namespace Services
             if (user is null)
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = ["Invalid email"]
                 };
@@ -91,7 +97,7 @@ namespace Services
             if (result.IsLockedOut)
                 return  new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = ["Account is locked due to multiple failed attempts."]
                 };
@@ -99,7 +105,7 @@ namespace Services
             if (!result.Succeeded)
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = ["Invalid email or password"]
                 };
@@ -107,7 +113,7 @@ namespace Services
             var token = await _jwtGenerator.GenerateTokenAsync(user);
             return new AuthResult
             {
-                Succes = true,
+                Success = true,
                 Token = token.Token,
                 ExpirationTime = token.ExpirationTime,
                 UserId = user.Id.ToString(),
@@ -129,7 +135,7 @@ namespace Services
             if (user is null)
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = ["User not found"]
                 };
@@ -138,7 +144,7 @@ namespace Services
             if (!isPasswordValid)
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = ["Invalid password"]
                 };
@@ -147,14 +153,14 @@ namespace Services
             if (!result.Succeeded)
                 return new AuthResult
                 {
-                    Succes = false,
+                    Success = false,
                     UserId = null,
                     Errors = result.Errors.Select(e => e.Description).ToArray()
                 };
 
             return new AuthResult
             {
-                Succes = true,
+                Success = true,
                 UserId = null,
                 Errors = Array.Empty<string>()
             };
@@ -162,22 +168,17 @@ namespace Services
 
         public async Task<AuthResult> UpdateAccountAsync(UserUpdateDTO userUpdateDTO)
         {
-            var loginRes = await LoginUserAsync(new UserLoginDTO() { Email = userUpdateDTO.Email, Password = userUpdateDTO.Password });
-            if (!loginRes.Succes)
+            var user = await _userManager.FindByIdAsync(userUpdateDTO.Id.ToString());
+            if (user is null)
             {
-                return loginRes;
+                return new AuthResult() { Success = false, Errors = ["User not found"] };
             }
 
-            var user = await _userManager.FindByEmailAsync(userUpdateDTO.Email);
-            if (user == null)
+            if (!await _userManager.CheckPasswordAsync(user, userUpdateDTO.Password))
             {
-                return new AuthResult() { Succes = false, Errors = ["User not found"] };
+                return new AuthResult() { Success = false, Errors = ["Invalid password"] };
             }
-            if (userUpdateDTO.NewPassword != null)
-            {
-                var resUpdate = await ChangePassword(userUpdateDTO, user);
-               
-            }
+            
             if(userUpdateDTO.NewGenre != null)
                 user.FavouriteGenre = userUpdateDTO.NewGenre;
             
@@ -190,21 +191,39 @@ namespace Services
             await _userManager.UpdateAsync(user);
             return new AuthResult
             {
-                Succes = true,
+                Success = true,
                 UserId = user.Id.ToString(),
                 Errors = Array.Empty<string>()
             };
         }
 
-        private async Task<Result> ChangePassword(UserUpdateDTO userUpdateDTO, User user)
+        public async Task<AuthResult> ChangePasswordAsync(UpdatePasswordDto updatePassword)
         {
-            var result = await _userManager.ChangePasswordAsync(user, userUpdateDTO.Password, userUpdateDTO.NewPassword);
+            var user = await _userManager.FindByIdAsync(updatePassword.Id.ToString());
+            if (user is null)
+                return new AuthResult
+                {
+                    Success = false,
+                    UserId = null,
+                    Errors = ["User not found"]
+                };
+            var result = await _userManager.ChangePasswordAsync(user, updatePassword.OldPassword, updatePassword.NewPassword);
             if (!result.Succeeded)
             {
-                return new Result() { IsSucces = false, Message = "Could not change user password" };
+                return new AuthResult
+                {
+                    Success = false,
+                    UserId = null,
+                    Errors = result.Errors.Select(e => e.Description).ToArray()
+                };
             }
 
-            return new Result() { IsSucces = true, Message = "" };
+            return new AuthResult
+            {
+                Success = true,
+                UserId = null,
+                Errors = Array.Empty<string>()
+            };
         }
     }
 }

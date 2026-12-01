@@ -30,6 +30,7 @@ export interface MovieResponse{
     duration:string,
     posterUrl:string | null,
     movieUrl:string | null,
+    isPublished:boolean,
     movieComments:CommentResponse[]
 }
 

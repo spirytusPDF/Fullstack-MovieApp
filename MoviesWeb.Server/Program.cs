@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using MoviesWeb.Server.Contracts;
 using MoviesWeb.Server.Contracts.Validators;
 using MoviesWeb.Server.MapperProfile;
 using Repositories.CommentsRepo;
@@ -64,6 +65,7 @@ builder.Services.AddTransient<IdentityAuthService>();
 builder.Services.AddTransient<CommentService>();
 builder.Services.AddTransient<SessionsService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenGenerator>();
+builder.Services.AddTransient<UserService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<AddCommentValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<MovieAddValidator>();
@@ -74,7 +76,9 @@ builder.Services.AddValidatorsFromAssemblyContaining<MovieParamsValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SessionUpdateValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SessionCreateValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<SessionParamsValidator>();
-
+builder.Services.AddValidatorsFromAssemblyContaining<UserUpdateValidator>();
+builder.Services.AddValidatorsFromAssemblyContaining<UserParamsValidation>();
+builder.Services.AddValidatorsFromAssemblyContaining<UpdatePasswordValidation>();
 
 
 builder.Services.AddAutoMapper(opt => {

@@ -50,12 +50,13 @@ describe('AuthService', () => {
     service.getCurrentProfile().subscribe((profile) => {
       expect(profile.login).toBe('person');
     });
-    const request = httpTesting.expectOne('/api/auth/me');
+    const request = httpTesting.expectOne('/api/profile/me');
     expect(request.request.method).toBe('GET');
     expect(request.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
     request.flush({
       id: 'user-id',
       login: 'person',
+      email: 'person@example.com',
       userName: 'Person',
       surname: 'Example',
       city: 'Helsinki',
@@ -139,20 +140,42 @@ describe('AuthService', () => {
     service.checkAuth().subscribe();
 
     service.updateAccount({
-      Email: 'person@example.com',
       Password: 'Password1!',
       NewLogin: 'new-person',
       NewCity: 'Helsinki',
       NewGenre: 'Drama'
     }).subscribe();
-    const request = httpTesting.expectOne('/api/auth/update');
+    const request = httpTesting.expectOne('/api/profile/update');
     expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({
+      Password: 'Password1!',
+      NewLogin: 'new-person',
+      NewCity: 'Helsinki',
+      NewGenre: 'Drama'
+    });
     expect(request.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
     request.flush(null);
 
     expect(service.currentUser()?.login).toBe('new-person');
     service.checkAuth().subscribe();
     expect(service.currentUser()?.login).toBe('new-person');
+  });
+
+  it('changes the password through the separate profile endpoint', () => {
+    const token = createToken({
+      sub: 'user-id',
+      login: 'person',
+      email: 'person@example.com',
+      exp: Math.floor(Date.now() / 1000) + 3600
+    });
+    localStorage.setItem('movies.auth.token', token);
+
+    service.changePassword({ OldPassword: 'Password1!', NewPassword: 'NewPassword2!' }).subscribe();
+    const request = httpTesting.expectOne('/api/profile/newpassword');
+    expect(request.request.method).toBe('PUT');
+    expect(request.request.body).toEqual({ OldPassword: 'Password1!', NewPassword: 'NewPassword2!' });
+    expect(request.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
+    request.flush(null);
   });
 
   it('deletes the current account and clears its session', () => {
@@ -166,7 +189,7 @@ describe('AuthService', () => {
     service.checkAuth().subscribe();
 
     service.deleteAccount({ Email: 'person@example.com', Password: 'Password1!' }).subscribe();
-    const request = httpTesting.expectOne('/api/auth/delete');
+    const request = httpTesting.expectOne('/api/profile/delete');
     expect(request.request.method).toBe('DELETE');
     expect(request.request.body).toEqual({ Email: 'person@example.com', Password: 'Password1!' });
     request.flush(null);

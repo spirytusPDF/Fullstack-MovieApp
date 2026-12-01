@@ -6,7 +6,7 @@ namespace Services
 {
     public class AuthResult
     {
-        public bool Succes { get; set; }
+        public bool Success { get; set; }
         public string? UserId {  get; set; }
         public string? Token {  get; set; }
         public DateTime? ExpirationTime { get; set; }

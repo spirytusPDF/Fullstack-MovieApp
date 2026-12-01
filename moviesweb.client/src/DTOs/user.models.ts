@@ -16,12 +16,15 @@ export interface UserRegister {
 }
 
 export interface UserUpdate {
-    Email: string,
     Password: string,
-    NewPassword?: string | null,
     NewGenre?: string | null,
     NewLogin?: string | null,
     NewCity?: string | null
+}
+
+export interface PasswordUpdate {
+    OldPassword: string,
+    NewPassword: string
 }
 
 export interface AuthResponse {
@@ -36,9 +39,22 @@ export interface UserResponse {
     roles: string[],
 }
 
+export interface AdminUserResponse {
+    id: string,
+    login: string,
+    userName: string,
+    surname: string,
+    email: string | null,
+    city: string | null,
+    favouriteGenre: string | null,
+    roles: string[],
+    isBlocked: boolean
+}
+
 export interface UserProfile {
     id: string,
     login: string,
+    email: string,
     userName: string,
     surname: string,
     city: string | null,

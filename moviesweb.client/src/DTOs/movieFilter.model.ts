@@ -5,5 +5,6 @@ interface MovieFilterParams{
     Description?:string,
     ReleaseYear?:string,
     Rating?: number,
-    Key?: string
+    Key?: string,
+    IsPublished?: boolean
 }

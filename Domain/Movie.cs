@@ -15,6 +15,8 @@ namespace Domain
         public string Duration { get; set; }
         public string? PosterUrl {  get; set; }
         public string? MovieUrl {  get; set; }
+
+        public bool IsPublished { get; set; } = true;
         
 
         public List<MovieComment>? MovieComments { get; set; }

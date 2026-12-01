@@ -19,10 +19,23 @@ namespace Services
         public async Task<Result> AddMovieAsync(MovieCreateDTO movieCreateDTO)
         {
             var movie = _mapper.Map<Movie>(movieCreateDTO);
+            movie.IsPublished = false;
             await _movieRepository.AddMovieAsync(movie);
             var res = await _movieRepository.SaveChangesAsync();
             if (res) return new Result() { IsSucces = true };
             else return new Result() { IsSucces = false, Message = "Couldn't add a movie" };
+        }
+
+        public async Task<Result> PublishMovie(int id)
+        {
+            var movie = await _movieRepository.GetOneAsync(id);
+            if (movie == null) return new Result() { IsSucces = false, Message = "Couldn't find movie" };
+            if (movie.IsPublished) return new Result() { IsSucces = true };
+
+            movie.IsPublished = true;
+            var res = await _movieRepository.SaveChangesAsync();
+            if (res) return new Result() { IsSucces = true };
+            else return new Result() { IsSucces = false, Message = "Couldn't publish a movie" };
         }
 
         public async Task<Result> UpdateMovieAsync(UpdateMovieDTO movieUpdateDTO)
@@ -65,9 +78,10 @@ namespace Services
             if (parametersOrg.Key != null)
             {
                 var moviesByKey = await _movieRepository.GetPagedMoviesAsync(x =>
-                EF.Functions.Like(x.Title, $"%{parametersOrg.Key}%") ||
+                (EF.Functions.Like(x.Title, $"%{parametersOrg.Key}%") ||
                 EF.Functions.Like(x.Genre, $"%{parametersOrg.Key}%") ||
-                EF.Functions.Like(x.Description, $"%{parametersOrg.Key}%"), 
+                EF.Functions.Like(x.Description, $"%{parametersOrg.Key}%")) &&
+                (!parametersOrg.IsPublished.HasValue || x.IsPublished == parametersOrg.IsPublished.Value),
                 parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
 
                 return new(_mapper.Map<List<MovieResponseDTO>>(moviesByKey.Item1), moviesByKey.Item2);

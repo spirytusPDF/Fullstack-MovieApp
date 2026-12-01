@@ -10,6 +10,7 @@
       } @else if (profile()) {
         <dl class="profile-list">
           <div><dt>Login</dt><dd>{{ profile()?.login || 'Not set' }}</dd></div>
+          <div><dt>Email</dt><dd>{{ profile()?.email || 'Not set' }}</dd></div>
           <div><dt>Name</dt><dd>{{ profile()?.userName || 'Not set' }}</dd></div>
           <div><dt>Surname</dt><dd>{{ profile()?.surname || 'Not set' }}</dd></div>
           <div><dt>City</dt><dd>{{ profile()?.city || 'Not set' }}</dd></div>
@@ -20,21 +21,9 @@
 
     <section class="account-card">
       <h2>Update account</h2>
-      <p class="account-subtitle">Confirm your email and current password to make account changes.</p>
+      <p class="account-subtitle">Confirm your current password to make account changes.</p>
 
       <form [formGroup]="updateForm" (ngSubmit)="onSubmit()" (input)="clearMessages()">
-      <label for="email">Account email</label>
-      <input id="email" type="email" formControlName="Email" autocomplete="email">
-      @if (updateForm.controls.Email.invalid && (updateForm.controls.Email.dirty || updateForm.controls.Email.touched)) {
-        @if (updateForm.controls.Email.hasError('required')) {
-          <small class="field-error" role="alert">Enter your account email.</small>
-        } @else if (updateForm.controls.Email.hasError('email')) {
-          <small class="field-error" role="alert">Enter a valid email address.</small>
-        } @else if (updateForm.controls.Email.hasError('emailMismatch')) {
-          <small class="field-error" role="alert">Enter the email for the signed-in account ({{ user()?.email }}).</small>
-        }
-      }
-
       <label for="currentPassword">Current password</label>
       <input id="currentPassword" type="password" formControlName="Password" autocomplete="current-password">
       @if (updateForm.controls.Password.invalid && (updateForm.controls.Password.dirty || updateForm.controls.Password.touched)) {
@@ -79,18 +68,6 @@
         }
       }
 
-      <label for="newPassword">New password (optional)</label>
-      <input id="newPassword" type="password" formControlName="NewPassword" autocomplete="new-password">
-      @if (updateForm.controls.NewPassword.invalid && (updateForm.controls.NewPassword.dirty || updateForm.controls.NewPassword.touched)) {
-        @if (updateForm.controls.NewPassword.hasError('minlength')) {
-          <small class="field-error" role="alert">New password must be at least 6 characters.</small>
-        } @else if (updateForm.controls.NewPassword.hasError('maxlength')) {
-          <small class="field-error" role="alert">New password cannot exceed 30 characters.</small>
-        } @else if (updateForm.controls.NewPassword.hasError('pattern')) {
-          <small class="field-error" role="alert">New password needs uppercase and lowercase letters, a number, and a symbol.</small>
-        }
-      }
-
       @if (submitted && updateForm.hasError('noChanges')) {
         <small class="field-error" role="alert">Enter at least one profile change.</small>
       }
@@ -106,6 +83,39 @@
         <a routerLink="/all">Cancel</a>
       </div>
       </form>
+
+      <section class="password-section" aria-labelledby="password-title">
+        <h3 id="password-title">Change password</h3>
+        <form [formGroup]="passwordForm" (ngSubmit)="onChangePassword()" (input)="passwordErrorMessage = null; passwordSuccessMessage = null">
+          <label for="oldPassword">Current password</label>
+          <input id="oldPassword" type="password" formControlName="OldPassword" autocomplete="current-password">
+          @if (passwordForm.controls.OldPassword.invalid && (passwordForm.controls.OldPassword.dirty || passwordForm.controls.OldPassword.touched)) {
+            <small class="field-error" role="alert">Enter a valid current password.</small>
+          }
+
+          <label for="newPassword">New password</label>
+          <input id="newPassword" type="password" formControlName="NewPassword" autocomplete="new-password">
+          @if (passwordForm.controls.NewPassword.invalid && (passwordForm.controls.NewPassword.dirty || passwordForm.controls.NewPassword.touched)) {
+            @if (passwordForm.controls.NewPassword.hasError('required')) {
+              <small class="field-error" role="alert">Enter a new password.</small>
+            } @else if (passwordForm.controls.NewPassword.hasError('minlength')) {
+              <small class="field-error" role="alert">New password must be at least 6 characters.</small>
+            } @else if (passwordForm.controls.NewPassword.hasError('maxlength')) {
+              <small class="field-error" role="alert">New password cannot exceed 30 characters.</small>
+            } @else if (passwordForm.controls.NewPassword.hasError('pattern')) {
+              <small class="field-error" role="alert">New password needs uppercase and lowercase letters, a number, and a symbol.</small>
+            }
+          }
+
+          @if (passwordErrorMessage) {
+            <p class="server-error" role="alert">{{ passwordErrorMessage }}</p>
+          }
+          @if (passwordSuccessMessage) {
+            <p class="success-message" role="status">{{ passwordSuccessMessage }}</p>
+          }
+          <button type="submit">Change password</button>
+        </form>
+      </section>
 
       <section class="delete-section" aria-labelledby="delete-title">
         <h3 id="delete-title">Delete account</h3>

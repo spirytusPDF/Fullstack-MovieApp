@@ -128,6 +128,9 @@ export class MovieService {
   createMovie(movie: MovieAdd): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/newMovie`, movie);
   }
+  publishMovie(id: number): Observable<void> {
+    return this.http.post<void>(`${this.apiUrl}/publish/${id}`, {});
+  }
   updateMovie(movie: MovieUpdate, id:number): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/update/${id}`, movie);
   }

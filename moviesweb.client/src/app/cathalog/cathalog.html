@@ -38,4 +38,50 @@
       <span>{{ totalCount() }} movies</span>
     </nav>
   }
+
+  @if (canManageUnpublishedMovies()) {
+    <section class="unpublishedSection" aria-labelledby="unpublished-title">
+      <div class="moviesHeader">
+        <h2 class="moviesTitle" id="unpublished-title">Unpublished submissions</h2>
+        <p class="moviesSubtitle">Review and publish movies submitted by users.</p>
+      </div>
+      @if (publishErrorMessage()) {
+        <p class="errorMessage">{{ publishErrorMessage() }}</p>
+      }
+      @if (isLoadingUnpublished()) {
+        <div class="statusCard">
+          <div class="loader"></div>
+          <p>Loading unpublished movies...</p>
+        </div>
+      } @else if (unpublishedErrorMessage()) {
+        <div class="statusCard errorCard">
+          <p class="errorMessage">{{ unpublishedErrorMessage() }}</p>
+          <button class="btn btnSecondary" (click)="loadUnpublishedMovies()">Try again</button>
+        </div>
+      } @else if (unpublishedMovies().length === 0) {
+        <p class="emptyState">There are no unpublished movies to review.</p>
+      } @else {
+        <div class="moviesGrid">
+          @for (movie of unpublishedMovies(); track movie.id) {
+            <div class="unpublishedMovie">
+              <app-movie-card [movie]="movie"></app-movie-card>
+              <button
+                class="publishButton"
+                type="button"
+                [disabled]="publishingMovieId() !== null"
+                (click)="publishMovie(movie.id)">
+                {{ publishingMovieId() === movie.id ? 'Publishing...' : 'Publish movie' }}
+              </button>
+            </div>
+          }
+        </div>
+        <nav class="pagination" aria-label="Unpublished movie pages">
+          <button (click)="goToUnpublishedPage(unpublishedPage() - 1)" [disabled]="!unpublishedHasPrevious()">Previous</button>
+          <span>Page {{ unpublishedPage() }} of {{ unpublishedTotalPages() }}</span>
+          <button (click)="goToUnpublishedPage(unpublishedPage() + 1)" [disabled]="!unpublishedHasNext()">Next</button>
+          <span>{{ unpublishedTotalCount() }} unpublished</span>
+        </nav>
+      }
+    </section>
+  }
 </div>
