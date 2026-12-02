@@ -1,9 +1,9 @@
-interface CommentAdd{
+export interface CommentAdd{
     title:string,
     text:string,
 }
 
-interface CommentResponse{
+export interface CommentResponse{
     id:number,
     title:string,
     text:string,

@@ -97,7 +97,7 @@ export class Cathalog {
     this.isLoadingUnpublished.set(true);
     this.unpublishedErrorMessage.set(null);
 
-    this.movieService.getFilteredMovies(
+    this.movieService.getMovieSuggestions(
       { IsPublished: false },
       page,
       this.unpublishedPageSize

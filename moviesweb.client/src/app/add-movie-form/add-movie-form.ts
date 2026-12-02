@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MovieService } from '../services/movie-service';
+import { AuthService } from '../services/auth-service';
 import { Router } from '@angular/router';
 
 @Component({
@@ -13,6 +14,7 @@ import { Router } from '@angular/router';
 export class AddMovieForm {
   private fb = inject(FormBuilder);
   private movieService = inject(MovieService);
+  private authService = inject(AuthService);
   private router = inject(Router);
 
   isSubmitting = false;
@@ -38,7 +40,13 @@ export class AddMovieForm {
     this.isSubmitting = true;
     this.errorMessage = null;
 
-    this.movieService.createMovie(this.movieForm.value).subscribe({
+    const roles = this.authService.currentUser()?.roles ?? [];
+    const isManager = roles.includes('Admin') || roles.includes('Manager');
+    const request = isManager
+      ? this.movieService.createPublishedMovie(this.movieForm.value)
+      : this.movieService.suggestMovie(this.movieForm.value);
+
+    request.subscribe({
       next: () => {
         this.isSubmitting = false;
         this.router.navigate(['/all']);

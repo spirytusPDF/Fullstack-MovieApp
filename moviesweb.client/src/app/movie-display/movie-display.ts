@@ -2,6 +2,7 @@ import { Component, computed, inject, OnInit, signal } from '@angular/core';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MovieResponse, MovieUpdate } from '../../DTOs/movie.model';
+import { CommentResponse } from '../../DTOs/comments.model';
 import { MovieService } from '../services/movie-service';
 import { CommentService } from '../services/comment-service';
 import { AuthService } from '../services/auth-service';

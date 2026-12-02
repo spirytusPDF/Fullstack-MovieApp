@@ -3,6 +3,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { HttpResponse } from '@angular/common/http';
 import { BehaviorSubject, map, Observable } from 'rxjs';
 import { MovieAdd, MovieCatalogQuery, MoviePage, MoviePagination, MovieResponse, MovieUpdate } from '../../DTOs/movie.model';
+import { MovieFilterParams } from '../../DTOs/movieFilter.model';
 
 export type MovieSortOrder = 'none' | 'latest' | 'older' | 'rating';
 
@@ -12,7 +13,8 @@ export type MovieSortOrder = 'none' | 'latest' | 'older' | 'rating';
   providedIn: 'root'
 })
 export class MovieService {
-  private apiUrl = '/api/movies';
+  private readonly apiUrl = '/api/movies';
+  private readonly suggestionsApiUrl = '/api/moviesuggestions';
   private readonly catalogQuerySubject = new BehaviorSubject<MovieCatalogQuery>({
     filters: {},
     sort: 'none',
@@ -31,6 +33,25 @@ export class MovieService {
     pageSize = 6,
     sort: MovieSortOrder = 'none'
   ): Observable<MoviePage> {
+    return this.getPagedMovies(this.apiUrl, filters, page, pageSize, sort);
+  }
+
+  getMovieSuggestions(
+    filters: Partial<MovieFilterParams> = {},
+    page = 1,
+    pageSize = 6,
+    sort: MovieSortOrder = 'none'
+  ): Observable<MoviePage> {
+    return this.getPagedMovies(this.suggestionsApiUrl, filters, page, pageSize, sort);
+  }
+
+  private getPagedMovies(
+    apiUrl: string,
+    filters: Partial<MovieFilterParams>,
+    page: number,
+    pageSize: number,
+    sort: MovieSortOrder
+  ): Observable<MoviePage> {
     let params = new HttpParams();
     for (const [key, value] of Object.entries(filters)) {
       if (value !== undefined && value !== null && value !== '') {
@@ -41,7 +62,7 @@ export class MovieService {
       .set('Page', page)
       .set('PageSize', pageSize)
       .set('Sort', sort);
-    return this.http.get<MovieResponse[]>(`${this.apiUrl}/view`, {
+    return this.http.get<MovieResponse[]>(`${apiUrl}/view`, {
       params,
       observe: 'response'
     }).pipe(
@@ -125,11 +146,14 @@ export class MovieService {
     return true;
   }
 
-  createMovie(movie: MovieAdd): Observable<void> {
+  suggestMovie(movie: MovieAdd): Observable<void> {
+    return this.http.post<void>(`${this.suggestionsApiUrl}/newMovie`, movie);
+  }
+  createPublishedMovie(movie: MovieAdd): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/newMovie`, movie);
   }
   publishMovie(id: number): Observable<void> {
-    return this.http.post<void>(`${this.apiUrl}/publish/${id}`, {});
+    return this.http.post<void>(`${this.suggestionsApiUrl}/publish/${id}`, {});
   }
   updateMovie(movie: MovieUpdate, id:number): Observable<void> {
     return this.http.post<void>(`${this.apiUrl}/update/${id}`, movie);

@@ -16,10 +16,10 @@ namespace Services
     {
         private readonly IMovieRepository _movieRepository = movieRepository;
 
-        public async Task<Result> AddMovieAsync(MovieCreateDTO movieCreateDTO)
+        public async Task<Result> AddMovieAsync(MovieCreateDTO movieCreateDTO, bool publish = false)
         {
             var movie = _mapper.Map<Movie>(movieCreateDTO);
-            movie.IsPublished = false;
+            movie.IsPublished = publish;
             await _movieRepository.AddMovieAsync(movie);
             var res = await _movieRepository.SaveChangesAsync();
             if (res) return new Result() { IsSucces = true };
@@ -91,5 +91,6 @@ namespace Services
             var movies = await _movieRepository.GetPagedMoviesAsync(filter, parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
             return new(_mapper.Map<List<MovieResponseDTO>>(movies.Item1), movies.Item2);
         }
+
     }
 }

@@ -1,4 +1,6 @@
 import { MovieSortOrder } from "../app/services/movie-service";
+import { CommentResponse } from "./comments.model";
+import { MovieFilterParams } from "./movieFilter.model";
 
 export interface MovieAdd{
     title:string,

@@ -1,4 +1,4 @@
-interface MovieFilterParams{
+export interface MovieFilterParams{
     Id?: number,
     Title?:string,
     Genre?:string,
