@@ -1,6 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
-import { Observable, finalize, of, tap } from 'rxjs';
+import { Observable, catchError, finalize, map, of, shareReplay, tap, throwError } from 'rxjs';
 import { AuthResponse, PasswordUpdate, UserLogin, UserProfile, UserRegister, UserResponse, UserUpdate } from '../../DTOs/user.models';
 
 @Injectable({
@@ -10,7 +10,9 @@ export class AuthService {
   private readonly apiUrl = '/api/auth';
   private readonly profileApiUrl = '/api/profile';
   private readonly tokenStorageKey = 'movies.auth.token';
+  private readonly refreshTokenStorageKey = 'movies.auth.refresh-token';
   private readonly loginOverrideStoragePrefix = 'movies.auth.login.';
+  private refreshRequest: Observable<AuthResponse> | null = null;
   currentUser = signal<UserResponse | null>(null);
 
   private http = inject(HttpClient);
@@ -21,8 +23,26 @@ export class AuthService {
 
   login(contract: UserLogin): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, contract).pipe(
-      tap(({ token }) => this.saveToken(token))
+      tap((response) => this.saveSession(response))
     );
+  }
+
+  refreshSession(): Observable<AuthResponse> {
+    const refreshToken = localStorage.getItem(this.refreshTokenStorageKey);
+    if (!refreshToken) {
+      return throwError(() => new Error('No refresh token is available.'));
+    }
+
+    if (this.refreshRequest) return this.refreshRequest;
+
+    this.refreshRequest = this.http.post<AuthResponse>(`${this.apiUrl}/refresh-token`, { refreshToken }).pipe(
+      tap((response) => this.saveSession(response)),
+      finalize(() => {
+        this.refreshRequest = null;
+      }),
+      shareReplay({ bufferSize: 1, refCount: false })
+    );
+    return this.refreshRequest;
   }
 
   getCurrentProfile(): Observable<UserProfile> {
@@ -52,13 +72,13 @@ export class AuthService {
   }
 
   logout(): Observable<void> {
-    const userId = this.currentUser()?.id;
-    if (!userId) {
+    const refreshToken = localStorage.getItem(this.refreshTokenStorageKey);
+    if (!refreshToken) {
       this.clearSession();
       return of(void 0);
     }
 
-    return this.http.post<void>(`${this.apiUrl}/logout`, userId).pipe(
+    return this.http.post<void>(`${this.apiUrl}/logout`, { refreshToken }).pipe(
       finalize(() => this.clearSession())
     );
   }
@@ -68,41 +88,68 @@ export class AuthService {
     const user = token ? this.userFromToken(token) : null;
     if (user) {
       this.currentUser.set(user);
-    } else {
-      this.clearSession();
+      return of(user);
     }
 
-    return of(user);
+    this.currentUser.set(null);
+    if (!this.hasRefreshToken()) {
+      this.clearSession();
+      return of(null);
+    }
+
+    return this.refreshSession().pipe(
+      map(({ token: refreshedToken }) => {
+        const refreshedUser = this.userFromToken(refreshedToken);
+        if (!refreshedUser) {
+          this.clearSession();
+          return null;
+        }
+        this.currentUser.set(refreshedUser);
+        return refreshedUser;
+      }),
+      catchError((error: unknown) => {
+        if (error instanceof HttpErrorResponse && (error.status === 400 || error.status === 401)) {
+          this.clearSession();
+          return of(null);
+        }
+        return throwError(() => error);
+      })
+    );
   }
 
   getAccessToken(): string | null {
-    const token = localStorage.getItem(this.tokenStorageKey);
-    if (!token || !this.userFromToken(token)) {
-      this.clearSession();
-      return null;
-    }
-
-    return token;
+    return localStorage.getItem(this.tokenStorageKey);
   }
 
-  private saveToken(token: string): void {
-    const user = this.userFromToken(token, false);
-    if (!user) {
-      throw new Error('The authentication response did not contain a valid JWT.');
-    }
-
-    localStorage.removeItem(`${this.loginOverrideStoragePrefix}${user.id}`);
-    localStorage.setItem(this.tokenStorageKey, token);
-    this.currentUser.set(user);
+  hasRefreshToken(): boolean {
+    return Boolean(localStorage.getItem(this.refreshTokenStorageKey));
   }
 
-  private clearSession(): void {
+  clearSession(): void {
     const userId = this.currentUser()?.id;
     if (userId) {
       localStorage.removeItem(`${this.loginOverrideStoragePrefix}${userId}`);
     }
     localStorage.removeItem(this.tokenStorageKey);
+    localStorage.removeItem(this.refreshTokenStorageKey);
     this.currentUser.set(null);
+  }
+
+  private saveSession(response: AuthResponse): void {
+    const { token, refreshToken } = response;
+    if (typeof token !== 'string' || typeof refreshToken !== 'string' || refreshToken.length === 0) {
+      throw new Error('The authentication response did not contain valid access and refresh tokens.');
+    }
+
+    const user = this.userFromToken(token, false);
+    if (!user) {
+      throw new Error('The authentication response did not contain a valid access token.');
+    }
+
+    localStorage.removeItem(`${this.loginOverrideStoragePrefix}${user.id}`);
+    localStorage.setItem(this.tokenStorageKey, token);
+    localStorage.setItem(this.refreshTokenStorageKey, refreshToken);
+    this.currentUser.set(user);
   }
 
   private userFromToken(token: string, useLoginOverride = true): UserResponse | null {

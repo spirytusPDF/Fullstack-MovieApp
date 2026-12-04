@@ -1,6 +1,8 @@
 ﻿using AutoMapper;
+using Azure;
 using Domain;
 using Microsoft.AspNetCore.Identity;
+using Repositories.RefreshTokenRepo;
 using Services.DTOs.User;
 using System;
 using System.Collections.Generic;
@@ -9,7 +11,7 @@ using System.Text;
 namespace Services
 {
     public class IdentityAuthService(UserManager<User> _userManager, 
-        IMapper _mapper, SignInManager<User> _signInManager, IJwtTokenService _jwtGenerator)
+        IMapper _mapper, SignInManager<User> _signInManager, IJwtTokenService _jwtGenerator, IRefreshTokenRepository _refreshTokenRepository)
     {
         public async Task<UserResponseDTO?> GetUserProfileAsync(Guid userId)
         {
@@ -60,7 +62,7 @@ namespace Services
                 {
                     Success = true,
                     Token = token.Token,
-                    ExpirationTime = token.ExpirationTime,
+                    ExpirationTimeUtc = token.ExpirationTimeUtc,
                     UserId = user.Id.ToString(),
                     Errors = Array.Empty<string>()
                 };
@@ -110,23 +112,15 @@ namespace Services
                     Errors = ["Invalid email or password"]
                 };
 
-            var token = await _jwtGenerator.GenerateTokenAsync(user);
-            return new AuthResult
-            {
-                Success = true,
-                Token = token.Token,
-                ExpirationTime = token.ExpirationTime,
-                UserId = user.Id.ToString(),
-                Errors = Array.Empty<string>()
-            };
+            var token = await CreateSessionAsync(user);
+            
+            return token;
         }
 
-        public async Task LogoutAsync(string userId)
+        public async Task LogoutAsync(string refreshToken)
         {
-            var user = await _userManager.FindByIdAsync(userId);
-            if (user is null) return;
-
-            await _userManager.UpdateSecurityStampAsync(user);
+            var hashedToken = _jwtGenerator.HashRefreshToken(refreshToken);
+            await _refreshTokenRepository.RevokeAsync(hashedToken);
         }
 
         public async Task<AuthResult> DeleteAccountAsync(string email, string password)
@@ -224,6 +218,58 @@ namespace Services
                 UserId = null,
                 Errors = Array.Empty<string>()
             };
+        }
+
+        private async Task<AuthResult> CreateSessionAsync(User user)
+        {
+            var response = await _jwtGenerator.GenerateTokenAsync(user);
+            var refreshToken = _jwtGenerator.GenerateResreshToken();
+
+            var session = new RefreshToken
+            {
+                TokenHash = _jwtGenerator.HashRefreshToken(refreshToken),
+                UserId = user.Id,
+                ExpiresAtUtc = DateTime.UtcNow.AddDays(int.Parse("7")),
+                CreatedAt = DateTime.UtcNow,
+                SecurityStamp = await _userManager.GetSecurityStampAsync(user)
+            };
+            await _refreshTokenRepository.AddAsync(session);
+
+            response.RefreshToken = refreshToken;
+            response.RefreshExpirationTimeUtc = session.ExpiresAtUtc;
+            response.Success = true;
+            return response;
+
+        }
+
+        public async Task<AuthResult?> RefreshTokenAsync(string refreshToken)
+        {
+            var hashedToken = _jwtGenerator.HashRefreshToken(refreshToken);
+            var existingToken = await _refreshTokenRepository.GetByHashAsync(hashedToken);
+            if (existingToken == null) return null;
+            var user = await _userManager.FindByIdAsync(existingToken.UserId.ToString());
+            if (user == null) return null;
+
+            var stamp = await _userManager.GetSecurityStampAsync(user);
+            if (stamp != existingToken.SecurityStamp) return null;
+
+            if (await _userManager.IsLockedOutAsync(user)) return null;
+
+            if (! await _signInManager.CanSignInAsync(user)) return null;
+
+            var newRefreshToken = _jwtGenerator.GenerateResreshToken();
+            var newHashedToken = _jwtGenerator.HashRefreshToken(newRefreshToken);
+
+            var tokenRotated = await _refreshTokenRepository.RotateToken(hashedToken, newHashedToken);
+            if (!tokenRotated) return null;
+
+
+            var response = await _jwtGenerator.GenerateTokenAsync(user);
+            response.RefreshToken = newRefreshToken;
+            response.RefreshExpirationTimeUtc = DateTime.UtcNow.AddDays(int.Parse("7"));
+            response.Success = true;
+            return response;
+
         }
     }
 }

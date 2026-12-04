@@ -11,9 +11,11 @@ using MoviesWeb.Server.MapperProfile;
 using Repositories.CommentsRepo;
 using Repositories.Contexts;
 using Repositories.MovieRepo;
+using Repositories.RefreshTokenRepo;
 using Repositories.RoleSeeding;
 using Repositories.SessionsRepo;
 using Services;
+using Services.Helpers;
 using Services.MapperProfile;
 using System.Security.Claims;
 using System.Text;
@@ -59,6 +61,7 @@ builder.Services.AddAuthorization();
 builder.Services.AddTransient<IMovieRepository, MovieRepository>();
 builder.Services.AddTransient<ICommentsRepository, CommentRepository>();
 builder.Services.AddTransient<ISessionsRepository, SessionsRepository>();
+builder.Services.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
 
 builder.Services.AddTransient<MovieService>();
 builder.Services.AddTransient<IdentityAuthService>();
@@ -66,6 +69,8 @@ builder.Services.AddTransient<CommentService>();
 builder.Services.AddTransient<SessionsService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenGenerator>();
 builder.Services.AddTransient<UserService>();
+
+builder.Services.AddHostedService<TokenCleanupService>();
 
 builder.Services.AddValidatorsFromAssemblyContaining<AddCommentValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<MovieAddValidator>();
@@ -79,6 +84,7 @@ builder.Services.AddValidatorsFromAssemblyContaining<SessionParamsValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UserUpdateValidator>();
 builder.Services.AddValidatorsFromAssemblyContaining<UserParamsValidation>();
 builder.Services.AddValidatorsFromAssemblyContaining<UpdatePasswordValidation>();
+builder.Services.AddValidatorsFromAssemblyContaining<RefreshTokenRequestValidator>();
 
 
 builder.Services.AddAutoMapper(opt => {

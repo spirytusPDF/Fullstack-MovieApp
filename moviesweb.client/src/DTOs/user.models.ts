@@ -30,6 +30,8 @@ export interface PasswordUpdate {
 export interface AuthResponse {
     token: string,
     expTime: string | null
+    refreshToken?: string | null,
+    refreshExpiration?: string | null
 }
 
 export interface UserResponse {

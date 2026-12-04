@@ -18,6 +18,8 @@ export class App implements OnInit {
   protected readonly title = signal('moviesweb.client');
 
   ngOnInit(): void {
-    this.authService.checkAuth().subscribe();
+    this.authService.checkAuth().subscribe({
+      error: (error: unknown) => console.error('Could not restore the session:', error)
+    });
   }
 }

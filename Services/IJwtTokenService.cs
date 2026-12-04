@@ -13,6 +13,8 @@ namespace Services
     public interface IJwtTokenService
     {
         Task<AuthResult> GenerateTokenAsync(User user);
+        public string GenerateResreshToken();
+        public string HashRefreshToken(string refreshToken);
     }
 
     public class JwtTokenGenerator : IJwtTokenService
@@ -24,6 +26,16 @@ namespace Services
         {
             _config = config;
             _userManager = userManager;
+        }
+
+        public string GenerateResreshToken()
+        {
+            var randomNumber = new byte[32];
+            using (var rng = System.Security.Cryptography.RandomNumberGenerator.Create())
+            {
+                rng.GetBytes(randomNumber);
+                return Convert.ToHexString(randomNumber);
+            }
         }
 
         public async Task<AuthResult> GenerateTokenAsync(User user)
@@ -41,7 +53,7 @@ namespace Services
 
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!)); 
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
-            var time = DateTime.UtcNow.AddMinutes(int.Parse(_config["Jwt:ExpirationTime"]));
+            var time = DateTime.UtcNow.AddMinutes(int.Parse(_config["Jwt:ExpirationTime"]!));
 
             var token = new JwtSecurityToken(
                 issuer: _config["Jwt:Issuer"],
@@ -54,9 +66,19 @@ namespace Services
             return new AuthResult()
             {
                 Token = new JwtSecurityTokenHandler().WriteToken(token),
-                ExpirationTime = time
+                ExpirationTimeUtc = time
             };
                 
+        }
+
+        public string HashRefreshToken(string refreshToken)
+        {
+            using (var sha256 = System.Security.Cryptography.SHA256.Create())
+            {
+                var bytes = Encoding.UTF8.GetBytes(refreshToken);
+                var hash = sha256.ComputeHash(bytes);
+                return Convert.ToHexString(hash);
+            }
         }
     }
 }

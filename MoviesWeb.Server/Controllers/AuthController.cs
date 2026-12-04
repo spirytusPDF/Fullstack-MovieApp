@@ -30,7 +30,7 @@ namespace MoviesWeb.Server.Controllers
             var result = await _authService.RegisterUserAsync(user, registerContract.Password);
             if (!result.Success)
                 return BadRequest(new { errors = result.Errors });
-            return Ok(new { token = result.Token, expTime = result.ExpirationTime });
+            return Ok(new { token = result.Token, expTime = result.ExpirationTimeUtc });
         }
 
         [HttpPost("login")]
@@ -44,15 +44,36 @@ namespace MoviesWeb.Server.Controllers
             if (!result.Success)
                 return Unauthorized(new { errors = result.Errors });
 
-            return Ok(new { token = result.Token, expTime = result.ExpirationTime });
+            return Ok(new { token = result.Token, expTime = result.ExpirationTimeUtc, refreshToken = result.RefreshToken, refreshExpiration = result.RefreshExpirationTimeUtc });
         }
+        
         [HttpPost("logout")]
-        public async Task<IActionResult> LogOut([FromBody] string id)
+        public async Task<IActionResult> LogOut([FromBody] RefreshTokenRequest data, [FromServices] IValidator<RefreshTokenRequest> validator)
         {
-            await _authService.LogoutAsync(id);
+            var validationresult = validator.Validate(data);
+            if (!validationresult.IsValid) return BadRequest(new { errors = validationresult.Errors });
+            await _authService.LogoutAsync(data.RefreshToken);
+            
             return Ok();
         }
 
+        [AllowAnonymous]
+        [HttpPost("refresh-token")]
+
+        public async Task<ActionResult<AuthResult>> RefreshToken([FromBody] RefreshTokenRequest data, [FromServices] IValidator<RefreshTokenRequest> validator)
+        {
+            var validationresult = validator.Validate(data);
+            if (!validationresult.IsValid) return BadRequest(new { errors = validationresult.Errors });
+           
+            var result = await _authService.RefreshTokenAsync(data.RefreshToken);
+            if (result == null )
+                return Unauthorized();
+            if (!result.Success)
+                return Unauthorized(new { errors = result.Errors });
+
+            
+            return Ok(new { token = result.Token, expTime = result.ExpirationTimeUtc, refreshToken = result.RefreshToken, refreshExpiration = result.RefreshExpirationTimeUtc });
+        }
         
 
         

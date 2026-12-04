@@ -18,11 +18,13 @@ describe('AuthService', () => {
     service = TestBed.inject(AuthService);
     httpTesting = TestBed.inject(HttpTestingController);
     localStorage.removeItem('movies.auth.token');
+    localStorage.removeItem('movies.auth.refresh-token');
   });
 
   afterEach(() => {
     httpTesting.verify();
     localStorage.removeItem('movies.auth.token');
+    localStorage.removeItem('movies.auth.refresh-token');
   });
 
   it('should be created', () => {
@@ -76,9 +78,10 @@ describe('AuthService', () => {
     service.login({ Email: 'person@example.com', Password: 'Password1!' }).subscribe();
     const request = httpTesting.expectOne('/api/auth/login');
     expect(request.request.body).toEqual({ Email: 'person@example.com', Password: 'Password1!' });
-    request.flush({ token });
+    request.flush({ token, refreshToken: 'refresh-token' });
 
     expect(localStorage.getItem('movies.auth.token')).toBe(token);
+    expect(localStorage.getItem('movies.auth.refresh-token')).toBe('refresh-token');
     expect(service.currentUser()).toEqual({
       id: 'user-id',
       login: 'person',
@@ -104,6 +107,33 @@ describe('AuthService', () => {
       email: 'person@example.com',
       roles: ['Admin']
     });
+  });
+
+  it('refreshes an expired access token on startup and stores the rotated refresh token', () => {
+    const refreshedToken = createToken({
+      sub: 'user-id',
+      login: 'person',
+      email: 'person@example.com',
+      exp: Math.floor(Date.now() / 1000) + 3600
+    });
+    localStorage.setItem('movies.auth.token', createToken({
+      sub: 'user-id',
+      login: 'person',
+      email: 'person@example.com',
+      exp: Math.floor(Date.now() / 1000) - 1
+    }));
+    localStorage.setItem('movies.auth.refresh-token', 'old-refresh-token');
+
+    service.checkAuth().subscribe((user) => {
+      expect(user?.id).toBe('user-id');
+    });
+
+    const request = httpTesting.expectOne('/api/auth/refresh-token');
+    expect(request.request.body).toEqual({ refreshToken: 'old-refresh-token' });
+    request.flush({ token: refreshedToken, refreshToken: 'rotated-refresh-token' });
+
+    expect(localStorage.getItem('movies.auth.token')).toBe(refreshedToken);
+    expect(localStorage.getItem('movies.auth.refresh-token')).toBe('rotated-refresh-token');
   });
 
   it('does not authenticate a user after signup', () => {
@@ -213,6 +243,51 @@ describe('AuthService', () => {
 
     expect(request.request.headers.get('Authorization')).toBe(`Bearer ${token}`);
     request.flush([]);
+  });
+
+  it('refreshes and retries a protected API request once after an unauthorized response', () => {
+    const expiredToken = createToken({
+      sub: 'user-id',
+      login: 'person',
+      email: 'person@example.com',
+      exp: Math.floor(Date.now() / 1000) - 1
+    });
+    const refreshedToken = createToken({
+      sub: 'user-id',
+      login: 'person',
+      email: 'person@example.com',
+      exp: Math.floor(Date.now() / 1000) + 3600
+    });
+    localStorage.setItem('movies.auth.token', expiredToken);
+    localStorage.setItem('movies.auth.refresh-token', 'old-refresh-token');
+
+    TestBed.inject(HttpClient).get('/api/movies/view').subscribe();
+    const originalRequest = httpTesting.expectOne('/api/movies/view');
+    expect(originalRequest.request.headers.get('Authorization')).toBe(`Bearer ${expiredToken}`);
+    originalRequest.flush(null, { status: 401, statusText: 'Unauthorized' });
+
+    const refreshRequest = httpTesting.expectOne('/api/auth/refresh-token');
+    expect(refreshRequest.request.body).toEqual({ refreshToken: 'old-refresh-token' });
+    refreshRequest.flush({ token: refreshedToken, refreshToken: 'rotated-refresh-token' });
+
+    const retriedRequest = httpTesting.expectOne('/api/movies/view');
+    expect(retriedRequest.request.headers.get('Authorization')).toBe(`Bearer ${refreshedToken}`);
+    retriedRequest.flush([]);
+
+    expect(localStorage.getItem('movies.auth.refresh-token')).toBe('rotated-refresh-token');
+  });
+
+  it('sends the refresh token when logging out and clears the local session', () => {
+    localStorage.setItem('movies.auth.token', 'access-token');
+    localStorage.setItem('movies.auth.refresh-token', 'refresh-token');
+
+    service.logout().subscribe();
+    const request = httpTesting.expectOne('/api/auth/logout');
+    expect(request.request.body).toEqual({ refreshToken: 'refresh-token' });
+    request.flush(null);
+
+    expect(localStorage.getItem('movies.auth.token')).toBeNull();
+    expect(localStorage.getItem('movies.auth.refresh-token')).toBeNull();
   });
 });
 

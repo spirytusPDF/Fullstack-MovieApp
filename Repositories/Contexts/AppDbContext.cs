@@ -22,6 +22,7 @@ namespace Repositories.Contexts
         public DbSet<Movie> Movies { get; set; }
         public DbSet<MovieComment> Comments { get; set; }
         public DbSet<MovieSession> Sessions { get; set; }
+        public DbSet<RefreshToken> RefreshTokens { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -30,6 +31,9 @@ namespace Repositories.Contexts
 
             modelBuilder.ApplyConfiguration(new RoleConfiguration());
             modelBuilder.ApplyConfiguration(new UserRoleConfiguration());
+
+            //refreshTokens
+            modelBuilder.Entity<RefreshToken>().HasIndex(r => r.TokenHash).IsUnique();
 
             //user
             modelBuilder.Entity<User>()
