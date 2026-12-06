@@ -168,6 +168,7 @@ export class AuthService {
       const login = tokenClaims['login'];
       const email = tokenClaims['email'];
       const roleClaim = tokenClaims['role'];
+      const permissionClaim = tokenClaims['permission'];
       const expiresAt = tokenClaims['exp'];
       if (
         typeof id !== 'string' ||
@@ -184,6 +185,11 @@ export class AuthService {
         : Array.isArray(roleClaim)
           ? roleClaim.filter((role): role is string => typeof role === 'string')
           : [];
+      const permissions = typeof permissionClaim === 'string'
+        ? [permissionClaim]
+        : Array.isArray(permissionClaim)
+          ? permissionClaim.filter((permission): permission is string => typeof permission === 'string')
+          : [];
 
       return {
         id,
@@ -191,7 +197,8 @@ export class AuthService {
           ? localStorage.getItem(`${this.loginOverrideStoragePrefix}${id}`) ?? login
           : login,
         email,
-        roles
+        roles,
+        permissions
       };
     } catch {
       return null;

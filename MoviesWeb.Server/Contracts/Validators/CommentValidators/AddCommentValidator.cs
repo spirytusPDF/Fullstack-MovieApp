@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
+using MoviesWeb.Server.Contracts.Comment;
 
-namespace MoviesWeb.Server.Contracts.Validators
+namespace MoviesWeb.Server.Contracts.Validators.CommentValidators
 {
     public class AddCommentValidator: AbstractValidator<AddCommentContract>
     {

@@ -21,7 +21,8 @@ describe('UpdateUserForm', () => {
       id: 'user-id',
       login: 'person',
       email: 'person@example.com',
-      roles: ['User']
+      roles: ['User'],
+      permissions: []
     });
 
     fixture = TestBed.createComponent(UpdateUserForm);

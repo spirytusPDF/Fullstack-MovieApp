@@ -72,6 +72,7 @@ describe('AuthService', () => {
       login: 'person',
       email: 'person@example.com',
       role: 'User',
+      permission: 'movies.publish',
       exp: Math.floor(Date.now() / 1000) + 3600
     });
 
@@ -86,7 +87,8 @@ describe('AuthService', () => {
       id: 'user-id',
       login: 'person',
       email: 'person@example.com',
-      roles: ['User']
+      roles: ['User'],
+      permissions: ['movies.publish']
     });
   });
 
@@ -105,7 +107,8 @@ describe('AuthService', () => {
       id: 'user-id',
       login: 'person',
       email: 'person@example.com',
-      roles: ['Admin']
+      roles: ['Admin'],
+      permissions: []
     });
   });
 

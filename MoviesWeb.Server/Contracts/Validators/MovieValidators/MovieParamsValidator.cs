@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
+using MoviesWeb.Server.Contracts.Movie;
 
-namespace MoviesWeb.Server.Contracts.Validators
+namespace MoviesWeb.Server.Contracts.Validators.MovieValidators
 {
     public class MovieParamsValidator: AbstractValidator<MovieParamsContract>
     {

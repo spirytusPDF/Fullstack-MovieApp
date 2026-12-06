@@ -1,6 +1,6 @@
 ﻿using System.Globalization;
 
-namespace MoviesWeb.Server.Contracts
+namespace MoviesWeb.Server.Contracts.User
 {
     public class LoginResponse
     {

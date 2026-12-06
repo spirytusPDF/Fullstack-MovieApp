@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
+using MoviesWeb.Server.Contracts.User;
 
-namespace MoviesWeb.Server.Contracts.Validators
+namespace MoviesWeb.Server.Contracts.Validators.UserValidators
 {
     public class UpdatePasswordValidation : AbstractValidator<UpdatePasswordContract>
     {

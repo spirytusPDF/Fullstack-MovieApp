@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.User;
 using Services.DTOs.User;
 
 namespace MoviesWeb.Server.MapperProfile

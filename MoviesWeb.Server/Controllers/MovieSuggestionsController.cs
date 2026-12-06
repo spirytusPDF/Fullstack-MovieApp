@@ -3,7 +3,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.Movie;
 using Services;
 using Services.DTOs.Movie;
 using System.Text.Json;
@@ -18,7 +18,7 @@ namespace MoviesWeb.Server.Controllers
         IValidator<UpdateMovieContract> _updateValidator,
         IMapper _mapper) : ControllerBase
     {
-        [Authorize(Roles = "Admin, Manager")]
+        [Authorize(Policy = "PublishPolicy")]
         [HttpGet("view")]
         public async Task<ActionResult<List<MovieResponseDTO>>> GetSuggestionsAsync([FromQuery] MovieParamsContract parameters)
         {
@@ -41,8 +41,8 @@ namespace MoviesWeb.Server.Controllers
 
         }
 
-       
-        [Authorize(Roles = "Admin, Manager")]
+
+        [Authorize(Policy = "PublishPolicy")]
         [HttpPost("publish/{id:int:min(1)}")]
         public async Task<IActionResult> PublishMovie([FromRoute] int id)
         {
@@ -54,7 +54,7 @@ namespace MoviesWeb.Server.Controllers
             else return Ok();
         }
 
-        [Authorize(Roles = "User")]
+        [Authorize(Policy = "UserPolicy")]
         [HttpPost("newMovie")]
         public async Task<IActionResult> AddMovie([FromBody] AddMovieContract contract)
         {

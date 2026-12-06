@@ -1,8 +1,7 @@
-﻿namespace MoviesWeb.Server.Contracts
+﻿namespace MoviesWeb.Server.Contracts.Movie
 {
-    public class AddMovieContract
+    public class UpdateMovieContract
     {
-        public string Title { get; set; }
         public string Description { get; set; }
         public string Genre { get; set; }
         public int ReleaseYear { get; set; }

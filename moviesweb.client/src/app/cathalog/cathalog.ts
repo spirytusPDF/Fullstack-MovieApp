@@ -1,4 +1,4 @@
-import { Component, computed, DestroyRef, inject, signal } from '@angular/core';
+import { Component, computed, DestroyRef, effect, inject, signal } from '@angular/core';
 import { MovieCard } from '../movie-card/movie-card';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, catchError, debounceTime, switchMap, tap } from 'rxjs';
@@ -17,10 +17,9 @@ export class Cathalog {
   private movieService = inject(MovieService);
   private authService = inject(AuthService);
   private destroyRef = inject(DestroyRef);
-  canManageUnpublishedMovies = computed(() => {
-    const roles = this.authService.currentUser()?.roles ?? [];
-    return roles.includes('Admin') || roles.includes('Manager');
-  });
+  canPublishMovies = computed(() =>
+    this.authService.currentUser()?.permissions.includes('movies.publish') ?? false
+  );
   movies = signal<MovieResponse[]>([]);
   isLoading = signal<boolean>(true);
   errorMessage: string | null = null;
@@ -47,6 +46,17 @@ export class Cathalog {
     const start = Math.max(1, Math.min(current - 2, total - 4));
     const end = Math.min(total, start + 4);
     return Array.from({ length: end - start + 1 }, (_, index) => start + index);
+  });
+  private hasLoadedUnpublishedMovies = false;
+  private readonly loadUnpublishedMoviesWhenAuthorized = effect(() => {
+    if (!this.canPublishMovies()) {
+      this.hasLoadedUnpublishedMovies = false;
+      return;
+    }
+
+    if (this.hasLoadedUnpublishedMovies) return;
+    this.hasLoadedUnpublishedMovies = true;
+    this.loadUnpublishedMovies();
   });
 
   ngOnInit(): void {
@@ -78,9 +88,6 @@ export class Cathalog {
       })
     ).pipe(takeUntilDestroyed(this.destroyRef)).subscribe();
 
-    if (this.canManageUnpublishedMovies()) {
-      this.loadUnpublishedMovies();
-    }
   }
 
   loadMovies(): void {

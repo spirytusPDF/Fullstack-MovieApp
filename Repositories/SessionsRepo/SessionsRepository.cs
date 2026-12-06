@@ -1,14 +1,13 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Logging;
 using Repositories.Contexts;
-using System;
-using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace Repositories.SessionsRepo
 {
-    public class SessionsRepository(AppDbContext _context) : ISessionsRepository
+    public class SessionsRepository(AppDbContext _context, ILogger _logger) : ISessionsRepository
     {
         public async Task AddSessionAsync(MovieSession session)
         {
@@ -29,6 +28,7 @@ namespace Repositories.SessionsRepo
             {
                 _context.Sessions.Remove(session);
 
+
             }
             catch (Exception ex)
             {
@@ -38,8 +38,32 @@ namespace Repositories.SessionsRepo
 
         public async Task<MovieSession?> GetOneAsync(int id)
         {
-            return await _context.Sessions.Include(s=> s.Movie)
+            try
+            {
+                long startTime = Stopwatch.GetTimestamp();
+                var session = await _context.Sessions.Include(s => s.Movie)
                .FirstOrDefaultAsync(s => s.Id == id);
+                TimeSpan elapsed = Stopwatch.GetElapsedTime(startTime);
+                var log = $"Repositories: GetOneAsync(int id): ID = {id}: ElapsedTime = {elapsed.Milliseconds}: ";
+                if(session == null)
+                {
+                    log += "State: not found";
+                    _logger.LogInformation(log);
+                    
+                }
+                else
+                {
+                    log += "State: success";
+                    _logger.LogDebug(log);
+                }
+                return session;
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError("Error occured in Repositories GetOneAsync(int id): " + ex.Message);
+                return null;
+            }
+            
         }
 
         public async Task<Tuple<List<MovieSession>, int>> GetPagedSessionsAsync(Expression<Func<MovieSession, bool>> predicate, int page, int size, string sort)

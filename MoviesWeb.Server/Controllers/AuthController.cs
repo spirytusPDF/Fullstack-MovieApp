@@ -3,7 +3,7 @@ using Domain;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.User;
 using Services;
 using Services.DTOs.User;
 using System.Security.Claims;

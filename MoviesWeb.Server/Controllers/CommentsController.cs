@@ -3,7 +3,7 @@ using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.Comment;
 using Services;
 using Services.DTOs.Comments;
 using System.Security.Claims;

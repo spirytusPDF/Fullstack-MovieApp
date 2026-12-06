@@ -1,6 +1,7 @@
 ﻿using FluentValidation;
+using MoviesWeb.Server.Contracts.Session;
 
-namespace MoviesWeb.Server.Contracts.Validators
+namespace MoviesWeb.Server.Contracts.Validators.SessionValidator
 {
     public class SessionParamsValidator : AbstractValidator<SessionParamsContract>
     {

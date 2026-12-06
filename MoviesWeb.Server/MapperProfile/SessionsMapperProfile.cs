@@ -1,6 +1,6 @@
 ﻿using AutoMapper;
 using Domain;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.Session;
 using Repositories.Queries;
 using Services.DTOs.MovieSession;
 

@@ -39,6 +39,7 @@ export interface UserResponse {
     login: string,
     email: string,
     roles: string[],
+    permissions: string[],
 }
 
 export interface AdminUserResponse {

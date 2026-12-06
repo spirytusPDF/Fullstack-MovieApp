@@ -40,9 +40,8 @@ export class AddMovieForm {
     this.isSubmitting = true;
     this.errorMessage = null;
 
-    const roles = this.authService.currentUser()?.roles ?? [];
-    const isManager = roles.includes('Admin') || roles.includes('Manager');
-    const request = isManager
+    const canPublishMovies = this.authService.currentUser()?.permissions.includes('movies.publish') ?? false;
+    const request = canPublishMovies
       ? this.movieService.createPublishedMovie(this.movieForm.value)
       : this.movieService.suggestMovie(this.movieForm.value);
 

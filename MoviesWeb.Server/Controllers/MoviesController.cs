@@ -2,7 +2,7 @@
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.Movie;
 using Services;
 using Services.DTOs.Movie;
 using System.Text.Json;

@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.Comment;
 using Services.DTOs.Comments;
 using Services.DTOs.User;
 

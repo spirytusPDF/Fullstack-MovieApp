@@ -6,8 +6,12 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using MoviesWeb.Server.Contracts;
-using MoviesWeb.Server.Contracts.Validators;
+using MoviesWeb.Server.Contracts.Validators.CommentValidators;
+using MoviesWeb.Server.Contracts.Validators.MovieValidators;
+using MoviesWeb.Server.Contracts.Validators.SessionValidator;
+using MoviesWeb.Server.Contracts.Validators.UserValidators;
 using MoviesWeb.Server.MapperProfile;
+using Repositories;
 using Repositories.CommentsRepo;
 using Repositories.Contexts;
 using Repositories.MovieRepo;
@@ -19,13 +23,14 @@ using Services.Helpers;
 using Services.MapperProfile;
 using System.Security.Claims;
 using System.Text;
-
 var builder = WebApplication.CreateBuilder(args);
 
 
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 builder.Services.AddDbContext<AppDbContext>(op => op.UseSqlServer(builder.Configuration.GetConnectionString("def")));
+//.AddInterceptors(new QueryTimingInterceptor())) in case we need to track the amount of time EACH DB query took
+    
 
 builder.Services.AddIdentityCore<User>(options =>
 {
@@ -56,7 +61,22 @@ builder.Services.AddAuthentication(options =>
     };
 });
 
-builder.Services.AddAuthorization();
+builder.Services.AddAuthorization(option=>
+{
+    option.AddPolicy("UserPolicy", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("User");
+        policy.RequireClaim(ClaimTypes.NameIdentifier);
+    });
+    option.AddPolicy("PublishPolicy", policy =>
+    {
+        policy.RequireAuthenticatedUser();
+        policy.RequireRole("Admin", "Manager");
+        policy.RequireClaim(ClaimTypes.NameIdentifier);
+        policy.RequireClaim(AppPermissions.ClaimType, AppPermissions.PublishMovie);
+    });
+});
 
 builder.Services.AddTransient<IMovieRepository, MovieRepository>();
 builder.Services.AddTransient<ICommentsRepository, CommentRepository>();
@@ -123,6 +143,8 @@ builder.Services.AddSwaggerGen(c =>
     
 );
 
+builder.Services.AddSingleton<ILogger>(sp =>
+    sp.GetRequiredService<ILoggerFactory>().CreateLogger("Repositories.SessionsRepo"));
 
 var app = builder.Build();
 

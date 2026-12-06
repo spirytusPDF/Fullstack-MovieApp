@@ -23,7 +23,8 @@ describe('AddMovieForm', () => {
       id: '1',
       login: 'test',
       email: 'test@example.com',
-      roles: ['User']
+      roles: ['User'],
+      permissions: []
     });
     movieService = {
       suggestMovie: vi.fn().mockReturnValue(of(void 0)),
@@ -68,7 +69,8 @@ describe('AddMovieForm', () => {
       id: '1',
       login: 'manager',
       email: 'manager@example.com',
-      roles: ['Manager']
+      roles: ['Manager'],
+      permissions: ['movies.publish']
     });
     component.movieForm.patchValue({
       title: 'Example',
@@ -81,5 +83,26 @@ describe('AddMovieForm', () => {
 
     expect(movieService.createPublishedMovie).toHaveBeenCalledOnce();
     expect(movieService.suggestMovie).not.toHaveBeenCalled();
+  });
+
+  it('submits admins without the publish permission as suggestions', () => {
+    user.set({
+      id: '1',
+      login: 'admin',
+      email: 'admin@example.com',
+      roles: ['Admin'],
+      permissions: []
+    });
+    component.movieForm.patchValue({
+      title: 'Example',
+      description: 'Example description',
+      genre: 'Drama',
+      duration: '2h 00m'
+    });
+
+    component.onSubmit();
+
+    expect(movieService.suggestMovie).toHaveBeenCalledOnce();
+    expect(movieService.createPublishedMovie).not.toHaveBeenCalled();
   });
 });

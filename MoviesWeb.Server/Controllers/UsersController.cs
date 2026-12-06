@@ -2,7 +2,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
-using MoviesWeb.Server.Contracts;
+using MoviesWeb.Server.Contracts.User;
 using Services;
 using Services.DTOs.User;
 using System.Text.Json;

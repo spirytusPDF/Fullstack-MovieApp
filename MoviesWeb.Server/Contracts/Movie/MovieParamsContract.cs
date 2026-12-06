@@ -1,4 +1,4 @@
-﻿namespace MoviesWeb.Server.Contracts
+﻿namespace MoviesWeb.Server.Contracts.Movie
 {
     public class MovieParamsContract
     {
