@@ -48,7 +48,7 @@ P.S. Angular frontend was 50/50 made by hands. I established base and added spec
    ```bash
    dotnet ef database update
 
-4. Make sure both server and client and running as startup projects.
+4. Make sure both server and client are running as the startup projects.
 
 
    
