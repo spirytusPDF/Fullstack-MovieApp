@@ -2,6 +2,8 @@
 A full-stack movie catalog and review platform. 
 Built with **ASP.NET Core Web API**.
 
+See https://gitdiagram.com/spirytuspdf/fullstack-movieapp 
+
 ## Key Features
 * **Authentication & Authorization:** All implemented using Identity core, role seeding and JWT token standard.
 * **Dynamic Filtering & Search:** Multi-criteria querying powered by custom LINQ Expression Trees.
