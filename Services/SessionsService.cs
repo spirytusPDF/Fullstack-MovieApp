@@ -1,14 +1,9 @@
 ﻿using AutoMapper;
 using Domain;
-using Repositories.MovieRepo;
 using Repositories.Queries;
 using Repositories.SessionsRepo;
-using Services.DTOs.Movie;
 using Services.DTOs.MovieSession;
 using Services.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services
 {
@@ -17,7 +12,7 @@ namespace Services
         public async Task<Result> AddSessionAsync(SessionCreateDTO sessionCreateDTO)
         {
             var session = _mapper.Map<MovieSession>(sessionCreateDTO);
-            session.AvailableSeats = sessionCreateDTO.AvailableSeats; 
+            session.AvailableSeats = sessionCreateDTO.AvailableSeats;
             await _sessionRepository.AddSessionAsync(session);
             var res = await _sessionRepository.SaveChangesAsync();
             if (res) return new Result() { IsSucces = true };
@@ -65,6 +60,6 @@ namespace Services
             return new(_mapper.Map<List<SessionResponseDTO>>(sessions.Item1), sessions.Item2);
         }
 
-        
+
     }
 }

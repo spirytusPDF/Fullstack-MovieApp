@@ -1,9 +1,6 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
 using Repositories.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Repositories.CommentsRepo
 {
@@ -14,13 +11,13 @@ namespace Repositories.CommentsRepo
         {
             try
             {
-                 await _context.Comments.AddAsync(comment);
+                await _context.Comments.AddAsync(comment);
 
             }
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
-                
+
             }
         }
 
@@ -34,13 +31,13 @@ namespace Repositories.CommentsRepo
             catch (Exception ex)
             {
                 Console.WriteLine(ex.Message);
-                
+
             }
         }
 
         public async Task<List<MovieComment>> GetByMovieAsync(int movieId)
         {
-           return await _context.Comments.AsNoTracking().Include(c=>c.user).Where(m=>m.MovieId == movieId).ToListAsync();
+            return await _context.Comments.AsNoTracking().Include(c => c.user).Where(m => m.MovieId == movieId).ToListAsync();
         }
 
         public async Task<List<MovieComment>> GetByUserAsync(int userId)

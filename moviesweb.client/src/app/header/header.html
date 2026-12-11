@@ -8,7 +8,7 @@
       }
     </div>
 
-    @if (user() && !isMinimalHeaderPage) {
+    @if (user() && !isMinimalHeaderPage && !isTmdbPage) {
       <form class="movie-search" (submit)="$event.preventDefault()">
         <select
           aria-label="Search by"
@@ -39,6 +39,7 @@
       @if (user()) {
         @if (!isMinimalHeaderPage) {
           <a class="header-button" routerLink="/sessions">Sessions</a>
+          <a class="header-button" routerLink="/tmdb">TMDB Catalog</a>
           <button (click)="openAddMovieModal()">Add a movie</button>
         }
         @if (isAdmin) {
@@ -54,7 +55,7 @@
     </nav>
   </div>
 
-  @if (user() && !isMinimalHeaderPage) {
+  @if (user() && !isMinimalHeaderPage && !isTmdbPage) {
     <nav class="catalog-nav" aria-label="Movie categories">
       <label class="genre-select">
         <span class="visually-hidden">Filter by genre</span>

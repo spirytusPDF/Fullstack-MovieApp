@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.Comment;
 using Services;
@@ -29,7 +28,7 @@ namespace MoviesWeb.Server.Controllers
                 comment.UserId = result;
             }
             else return BadRequest(new { res = "User id is poorly written" });
-             comment.MovieId = movieId;
+            comment.MovieId = movieId;
             var res = await _commentService.AddCommentAsync(comment);
             if (!res.IsSucces) return StatusCode(500, res.Message);
             else return Ok();

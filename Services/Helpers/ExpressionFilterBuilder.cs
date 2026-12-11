@@ -1,11 +1,7 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
-using Repositories.Queries;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
 using System.Reflection;
-using System.Text;
 
 namespace Services.Helpers
 {
@@ -15,7 +11,7 @@ namespace Services.Helpers
         {
             var entityProps = typeof(TEntity)
                 .GetProperties(BindingFlags.Instance | BindingFlags.Public)
-                .ToDictionary(p=>p.Name, StringComparer.OrdinalIgnoreCase);
+                .ToDictionary(p => p.Name, StringComparer.OrdinalIgnoreCase);
             var paramProps = typeof(TParams).GetProperties(BindingFlags.Instance | BindingFlags.Public);
 
             var entityNode = Expression.Parameter(typeof(TEntity), "x");
@@ -48,7 +44,7 @@ namespace Services.Helpers
                 //x.Property
                 Expression comparison;
 
-                if(propertyAcess.Type == typeof(string))
+                if (propertyAcess.Type == typeof(string))
                 {
                     var efLikeMethod = typeof(DbFunctionsExtensions)
                         .GetMethod(nameof(DbFunctionsExtensions.Like), new[] { typeof(DbFunctions), typeof(string), typeof(string) })!;
@@ -73,14 +69,14 @@ namespace Services.Helpers
 
                 result = result == null ? comparison : Expression.AndAlso(result, comparison);
 
-               
+
 
             }
 
-             if (result == null) return x => true;
+            if (result == null) return x => true;
 
-             return Expression.Lambda<Func<TEntity, bool>>(result, entityNode);
+            return Expression.Lambda<Func<TEntity, bool>>(result, entityNode);
         }
-    
+
     }
 }

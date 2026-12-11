@@ -2,9 +2,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 using Repositories.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services.Helpers
 {
@@ -31,7 +28,7 @@ namespace Services.Helpers
             using var scope = _scopeFactory.CreateScope();
             var dbContext = scope.ServiceProvider.GetRequiredService<AppDbContext>();
 
-            var cutoffDate = DateTime.UtcNow.AddDays(-10);
+            var cutoffDate = DateTime.UtcNow.AddDays(-3);
 
             await dbContext.RefreshTokens
                 .Where(t => t.RevokeAtUtc != null && t.RevokeAtUtc <= cutoffDate)

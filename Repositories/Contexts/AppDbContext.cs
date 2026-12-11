@@ -1,13 +1,8 @@
-﻿
-using Domain;
-using Microsoft.AspNetCore.Identity;
+﻿using Domain;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using Repositories.RoleSeeding;
 using Repositories.RoleSeeding.SeedConfiguration;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 
 namespace Repositories.Contexts
@@ -44,9 +39,9 @@ namespace Repositories.Contexts
             .IsUnique();
             //movieSession
             modelBuilder.Entity<MovieSession>()
-            .HasOne(m=>m.Movie)
-            .WithMany(m=>m.Sessions)
-            .HasForeignKey(m=>m.MovieId)
+            .HasOne(m => m.Movie)
+            .WithMany(m => m.Sessions)
+            .HasForeignKey(m => m.MovieId)
             .OnDelete(DeleteBehavior.Cascade);
 
 
@@ -64,7 +59,7 @@ namespace Repositories.Contexts
             .HasForeignKey(c => c.UserId)
             .OnDelete(DeleteBehavior.Restrict);
 
-            
+
 
         }
 

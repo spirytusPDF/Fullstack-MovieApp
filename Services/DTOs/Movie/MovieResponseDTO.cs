@@ -1,8 +1,4 @@
-﻿using Domain;
-using Services.DTOs.Comments;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Services.DTOs.Comments;
 
 namespace Services.DTOs.Movie
 {

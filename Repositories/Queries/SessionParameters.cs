@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Repositories.Queries
+﻿namespace Repositories.Queries
 {
     public class SessionParameters
     {

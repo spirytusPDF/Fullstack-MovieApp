@@ -2,8 +2,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.Tokens;
-using System;
-using System.Collections.Generic;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
@@ -51,14 +49,14 @@ namespace Services
             var roles = await _userManager.GetRolesAsync(user);
             claims.AddRange(roles.Select(role => new Claim("role", role)));
             Claim permission;
-            if(roles.Contains("Admin") || roles.Contains("Manager"))
+            if (roles.Contains("Admin") || roles.Contains("Manager"))
             {
                 permission = new Claim(AppPermissions.ClaimType, AppPermissions.PublishMovie);
                 claims.Add(permission);
             }
-                
 
-            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!)); 
+
+            var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
             var time = DateTime.UtcNow.AddMinutes(int.Parse(_config["Jwt:ExpirationTime"]!));
 
@@ -68,7 +66,7 @@ namespace Services
                 claims: claims,
                 expires: time,
                 signingCredentials: creds
-                
+
             );
 
             return new AuthResult()
@@ -76,7 +74,7 @@ namespace Services
                 Token = new JwtSecurityTokenHandler().WriteToken(token),
                 ExpirationTimeUtc = time
             };
-                
+
         }
 
         public string HashRefreshToken(string refreshToken)

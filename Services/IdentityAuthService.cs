@@ -1,16 +1,12 @@
 ﻿using AutoMapper;
-using Azure;
 using Domain;
 using Microsoft.AspNetCore.Identity;
 using Repositories.RefreshTokenRepo;
 using Services.DTOs.User;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services
 {
-    public class IdentityAuthService(UserManager<User> _userManager, 
+    public class IdentityAuthService(UserManager<User> _userManager,
         IMapper _mapper, SignInManager<User> _signInManager, IJwtTokenService _jwtGenerator, IRefreshTokenRepository _refreshTokenRepository)
     {
         public async Task<UserResponseDTO?> GetUserProfileAsync(Guid userId)
@@ -24,7 +20,7 @@ namespace Services
             profile.IsBlocked = user.LockoutEnd > DateTimeOffset.UtcNow;
             return profile;
         }
-        
+
         public async Task<AuthResult> RegisterUserAsync(UserRegisterDTO userDto, string password)
         {
             var user = _mapper.Map<User>(userDto);
@@ -42,7 +38,7 @@ namespace Services
                     Errors = ["Email already exists"]
                 };
             }
-            
+
             if (result.Succeeded)
             {
                 var roleResult = await _userManager.AddToRoleAsync(user, "User");
@@ -74,7 +70,7 @@ namespace Services
                 {
                     Success = false,
                     UserId = null,
-                    Errors = result.Errors.Select(e=>e.Description).ToArray()
+                    Errors = result.Errors.Select(e => e.Description).ToArray()
                 };
             }
 
@@ -97,7 +93,7 @@ namespace Services
             lockoutOnFailure: true);
 
             if (result.IsLockedOut)
-                return  new AuthResult
+                return new AuthResult
                 {
                     Success = false,
                     UserId = null,
@@ -113,7 +109,7 @@ namespace Services
                 };
 
             var token = await CreateSessionAsync(user);
-            
+
             return token;
         }
 
@@ -172,11 +168,11 @@ namespace Services
             {
                 return new AuthResult() { Success = false, Errors = ["Invalid password"] };
             }
-            
-            if(userUpdateDTO.NewGenre != null)
+
+            if (userUpdateDTO.NewGenre != null)
                 user.FavouriteGenre = userUpdateDTO.NewGenre;
-            
-            if(userUpdateDTO.NewCity != null)
+
+            if (userUpdateDTO.NewCity != null)
                 user.City = userUpdateDTO.NewCity;
 
             if (userUpdateDTO.NewLogin != null)
@@ -255,7 +251,7 @@ namespace Services
 
             if (await _userManager.IsLockedOutAsync(user)) return null;
 
-            if (! await _signInManager.CanSignInAsync(user)) return null;
+            if (!await _signInManager.CanSignInAsync(user)) return null;
 
             var newRefreshToken = _jwtGenerator.GenerateResreshToken();
             var newHashedToken = _jwtGenerator.HashRefreshToken(newRefreshToken);

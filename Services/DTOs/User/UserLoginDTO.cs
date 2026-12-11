@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Services.DTOs.User
+﻿namespace Services.DTOs.User
 {
     public class UserLoginDTO
     {

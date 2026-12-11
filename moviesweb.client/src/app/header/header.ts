@@ -33,6 +33,14 @@ export class Header {
       || this.router.isActive('/updateUser', matchOptions)
       || this.router.isActive('/admin/users', matchOptions);
   }
+  get isTmdbPage(): boolean {
+    return this.router.isActive('/tmdb', {
+      paths: 'subset',
+      queryParams: 'ignored',
+      fragment: 'ignored',
+      matrixParams: 'ignored',
+    });
+  }
   searchQuery = '';
   searchField: MovieSearchField = 'Key';
   selectedGenre = '';

@@ -1,13 +1,13 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging;
 using Repositories.Contexts;
+using Serilog;
 using System.Diagnostics;
 using System.Linq.Expressions;
 
 namespace Repositories.SessionsRepo
 {
-    public class SessionsRepository(AppDbContext _context, ILogger _logger) : ISessionsRepository
+    public class SessionsRepository(AppDbContext _context) : ISessionsRepository
     {
         public async Task AddSessionAsync(MovieSession session)
         {
@@ -45,25 +45,27 @@ namespace Repositories.SessionsRepo
                .FirstOrDefaultAsync(s => s.Id == id);
                 TimeSpan elapsed = Stopwatch.GetElapsedTime(startTime);
                 var log = $"Repositories: GetOneAsync(int id): ID = {id}: ElapsedTime = {elapsed.Milliseconds}: ";
-                if(session == null)
+                if (session == null)
                 {
                     log += "State: not found";
-                    _logger.LogInformation(log);
-                    
+                    //_logger.LogInformation(log);
+                    Log.Information(log);
+
                 }
                 else
                 {
                     log += "State: success";
-                    _logger.LogDebug(log);
+                    //_logger.LogDebug(log);
+                    Log.Debug(log);
                 }
                 return session;
             }
             catch (Exception ex)
             {
-                _logger.LogError("Error occured in Repositories GetOneAsync(int id): " + ex.Message);
+                Log.Error("Error occured in Repositories GetOneAsync(int id): " + ex.Message);
                 return null;
             }
-            
+
         }
 
         public async Task<Tuple<List<MovieSession>, int>> GetPagedSessionsAsync(Expression<Func<MovieSession, bool>> predicate, int page, int size, string sort)
@@ -95,10 +97,10 @@ namespace Repositories.SessionsRepo
                 var oldSession = await _context.Sessions.FirstOrDefaultAsync(s => s.Id == session.Id);
                 if (oldSession != null)
                 {
-                   oldSession.StartsAt = session.StartsAt;
-                   oldSession.HallName = session.HallName;
-                   oldSession.TicketPrice = session.TicketPrice;
-                   oldSession.AvailableSeats = session.AvailableSeats;
+                    oldSession.StartsAt = session.StartsAt;
+                    oldSession.HallName = session.HallName;
+                    oldSession.TicketPrice = session.TicketPrice;
+                    oldSession.AvailableSeats = session.AvailableSeats;
                 }
             }
             catch (Exception ex)

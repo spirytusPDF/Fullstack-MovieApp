@@ -1,8 +1,4 @@
-﻿using Repositories.MovieRepo;
-using Services.DTOs.Movie;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Services.DTOs.Movie;
 
 namespace Services.DTOs.MovieSession
 {

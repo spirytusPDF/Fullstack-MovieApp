@@ -1,0 +1,231 @@
+2026-12-11 10:59:02.621 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 10:59:02.864 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:21:27.783 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:21:28.607 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:26:58.899 +02:00 [WRN] [User:] [TraceId:] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:27:15.656 +02:00 [WRN] [User:] [TraceId:] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:27:37.876 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:27:38.704 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:27:58.787 +02:00 [WRN] [User:] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 13:27:58.868 +02:00 [INF] [User:] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 13:27:58.883 +02:00 [INF] [User:] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 13:27:59.277 +02:00 [INF] [User:] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] Received HTTP response headers after 379.8008ms - 200
+2026-12-11 13:27:59.291 +02:00 [INF] [User:] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] End processing HTTP request after 445.2124ms - 200
+2026-12-11 13:27:59.557 +02:00 [INF] [User:anonymous] [TraceId:bca49b90cd6a55a4802bc51b9159d5ca] HTTP GET /api/Tmdb/view responded 200 in 2155.9765 ms
+2026-12-11 13:28:10.210 +02:00 [INF] [User:anonymous] [TraceId:f9d27fe0dc84905013092a0f0ab8fb20] HTTP GET /api/Tmdb/view responded 400 in 129.0256 ms
+2026-12-11 13:28:21.714 +02:00 [INF] [User:] [TraceId:695fccf0c7bd6b1c5e0148032881751f] Start processing HTTP request GET https://api.themoviedb.org/3/movie/11
+2026-12-11 13:28:21.719 +02:00 [INF] [User:] [TraceId:695fccf0c7bd6b1c5e0148032881751f] Sending HTTP request GET https://api.themoviedb.org/3/movie/11
+2026-12-11 13:28:21.902 +02:00 [INF] [User:] [TraceId:695fccf0c7bd6b1c5e0148032881751f] Received HTTP response headers after 179.077ms - 200
+2026-12-11 13:28:21.907 +02:00 [INF] [User:] [TraceId:695fccf0c7bd6b1c5e0148032881751f] End processing HTTP request after 195.9795ms - 200
+2026-12-11 13:28:21.921 +02:00 [INF] [User:anonymous] [TraceId:695fccf0c7bd6b1c5e0148032881751f] HTTP GET /api/Tmdb/11 responded 200 in 280.8152 ms
+2026-12-11 13:28:41.216 +02:00 [WRN] [User:] [TraceId:9eb7eeb9a96a933f30f7994b3a8cc6cc] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:28:43.535 +02:00 [WRN] [User:] [TraceId:9eb7eeb9a96a933f30f7994b3a8cc6cc] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 13:28:46.130 +02:00 [ERR] [User:anonymous] [TraceId:9eb7eeb9a96a933f30f7994b3a8cc6cc] HTTP POST /api/Tmdb/newTmdb responded 500 in 8009.8921 ms
+2026-12-11 13:38:14.514 +02:00 [WRN] [User:] [TraceId:] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:38:26.446 +02:00 [WRN] [User:] [TraceId:] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:38:36.153 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:38:36.884 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:38:51.577 +02:00 [WRN] [User:] [TraceId:335739c19d66e3a6ca2520c40b54a395] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 13:38:51.651 +02:00 [INF] [User:] [TraceId:335739c19d66e3a6ca2520c40b54a395] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 13:38:51.666 +02:00 [INF] [User:] [TraceId:335739c19d66e3a6ca2520c40b54a395] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 13:38:51.965 +02:00 [INF] [User:] [TraceId:335739c19d66e3a6ca2520c40b54a395] Received HTTP response headers after 284.565ms - 200
+2026-12-11 13:38:51.981 +02:00 [INF] [User:] [TraceId:335739c19d66e3a6ca2520c40b54a395] End processing HTTP request after 347.6106ms - 200
+2026-12-11 13:38:52.213 +02:00 [INF] [User:anonymous] [TraceId:335739c19d66e3a6ca2520c40b54a395] HTTP GET /api/Tmdb/view responded 200 in 1995.3411 ms
+2026-12-11 13:38:58.564 +02:00 [INF] [User:] [TraceId:6a248e7da4b953e47afd0032361f563f] Start processing HTTP request GET https://api.themoviedb.org/3/movie/12
+2026-12-11 13:38:58.568 +02:00 [INF] [User:] [TraceId:6a248e7da4b953e47afd0032361f563f] Sending HTTP request GET https://api.themoviedb.org/3/movie/12
+2026-12-11 13:38:58.737 +02:00 [INF] [User:] [TraceId:6a248e7da4b953e47afd0032361f563f] Received HTTP response headers after 165.4603ms - 200
+2026-12-11 13:38:58.742 +02:00 [INF] [User:] [TraceId:6a248e7da4b953e47afd0032361f563f] End processing HTTP request after 180.7784ms - 200
+2026-12-11 13:38:58.756 +02:00 [INF] [User:anonymous] [TraceId:6a248e7da4b953e47afd0032361f563f] HTTP GET /api/Tmdb/12 responded 200 in 265.9310 ms
+2026-12-11 13:39:03.069 +02:00 [INF] [User:] [TraceId:3a13e3af79ea2626895397193b452adc] Start processing HTTP request GET https://api.themoviedb.org/3/movie/13
+2026-12-11 13:39:03.074 +02:00 [INF] [User:] [TraceId:3a13e3af79ea2626895397193b452adc] Sending HTTP request GET https://api.themoviedb.org/3/movie/13
+2026-12-11 13:39:03.291 +02:00 [INF] [User:] [TraceId:3a13e3af79ea2626895397193b452adc] Received HTTP response headers after 212.9143ms - 200
+2026-12-11 13:39:03.297 +02:00 [INF] [User:] [TraceId:3a13e3af79ea2626895397193b452adc] End processing HTTP request after 227.9555ms - 200
+2026-12-11 13:39:03.303 +02:00 [INF] [User:anonymous] [TraceId:3a13e3af79ea2626895397193b452adc] HTTP GET /api/Tmdb/13 responded 200 in 263.5520 ms
+2026-12-11 13:39:06.804 +02:00 [INF] [User:] [TraceId:cc659ca9e0ec14aac98e8372c1d0718b] Start processing HTTP request GET https://api.themoviedb.org/3/movie/14
+2026-12-11 13:39:06.810 +02:00 [INF] [User:] [TraceId:cc659ca9e0ec14aac98e8372c1d0718b] Sending HTTP request GET https://api.themoviedb.org/3/movie/14
+2026-12-11 13:39:07.028 +02:00 [INF] [User:] [TraceId:cc659ca9e0ec14aac98e8372c1d0718b] Received HTTP response headers after 214.4901ms - 200
+2026-12-11 13:39:07.032 +02:00 [INF] [User:] [TraceId:cc659ca9e0ec14aac98e8372c1d0718b] End processing HTTP request after 228.5223ms - 200
+2026-12-11 13:39:07.038 +02:00 [INF] [User:anonymous] [TraceId:cc659ca9e0ec14aac98e8372c1d0718b] HTTP GET /api/Tmdb/14 responded 200 in 236.5110 ms
+2026-12-11 13:39:09.870 +02:00 [INF] [User:] [TraceId:292060ba2901a25ebdff7cd1a761de14] Start processing HTTP request GET https://api.themoviedb.org/3/movie/15
+2026-12-11 13:39:09.876 +02:00 [INF] [User:] [TraceId:292060ba2901a25ebdff7cd1a761de14] Sending HTTP request GET https://api.themoviedb.org/3/movie/15
+2026-12-11 13:39:10.099 +02:00 [INF] [User:] [TraceId:292060ba2901a25ebdff7cd1a761de14] Received HTTP response headers after 220.3654ms - 200
+2026-12-11 13:39:10.106 +02:00 [INF] [User:] [TraceId:292060ba2901a25ebdff7cd1a761de14] End processing HTTP request after 235.7514ms - 200
+2026-12-11 13:39:10.110 +02:00 [INF] [User:anonymous] [TraceId:292060ba2901a25ebdff7cd1a761de14] HTTP GET /api/Tmdb/15 responded 200 in 241.7852 ms
+2026-12-11 13:39:13.120 +02:00 [INF] [User:] [TraceId:fe27ff6750a9b1965e379e25f6c3cab0] Start processing HTTP request GET https://api.themoviedb.org/3/movie/16
+2026-12-11 13:39:13.123 +02:00 [INF] [User:] [TraceId:fe27ff6750a9b1965e379e25f6c3cab0] Sending HTTP request GET https://api.themoviedb.org/3/movie/16
+2026-12-11 13:39:13.287 +02:00 [INF] [User:] [TraceId:fe27ff6750a9b1965e379e25f6c3cab0] Received HTTP response headers after 160.8428ms - 200
+2026-12-11 13:39:13.291 +02:00 [INF] [User:] [TraceId:fe27ff6750a9b1965e379e25f6c3cab0] End processing HTTP request after 171.6258ms - 200
+2026-12-11 13:39:13.294 +02:00 [INF] [User:anonymous] [TraceId:fe27ff6750a9b1965e379e25f6c3cab0] HTTP GET /api/Tmdb/16 responded 200 in 177.4252 ms
+2026-12-11 13:39:32.091 +02:00 [WRN] [User:] [TraceId:25295507a8d681dd2bb6f3b777863141] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 13:39:34.591 +02:00 [INF] [User:] [TraceId:25295507a8d681dd2bb6f3b777863141] Start processing HTTP request GET https://api.themoviedb.org/3/movie/16
+2026-12-11 13:39:34.596 +02:00 [INF] [User:] [TraceId:25295507a8d681dd2bb6f3b777863141] Sending HTTP request GET https://api.themoviedb.org/3/movie/16
+2026-12-11 13:39:34.678 +02:00 [INF] [User:] [TraceId:25295507a8d681dd2bb6f3b777863141] Received HTTP response headers after 78.7675ms - 200
+2026-12-11 13:39:34.681 +02:00 [INF] [User:] [TraceId:25295507a8d681dd2bb6f3b777863141] End processing HTTP request after 89.8323ms - 200
+2026-12-11 13:39:35.507 +02:00 [INF] [User:anonymous] [TraceId:25295507a8d681dd2bb6f3b777863141] HTTP POST /api/Tmdb/newTmdb responded 200 in 6344.6183 ms
+2026-12-11 13:40:01.432 +02:00 [INF] [User:anonymous] [TraceId:7452adc6f6dae5f5c51636be2b50069e] HTTP POST /api/Auth/login responded 200 in 1466.0249 ms
+2026-12-11 13:40:22.928 +02:00 [INF] [User:45dafa4b-7fc6-4286-4aa4-08df4359550c] [TraceId:7ed3a5dcea92f5a18e04551a9b29db0c] HTTP GET /api/MovieSuggestions/view responded 200 in 1327.6073 ms
+2026-12-11 13:40:40.621 +02:00 [INF] [User:45dafa4b-7fc6-4286-4aa4-08df4359550c] [TraceId:d967d7993d6b3f4118e94e6d3a1b7cb2] HTTP GET /api/MovieSuggestions/view responded 200 in 100.2125 ms
+2026-12-11 13:59:42.239 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 13:59:42.949 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:00:36.600 +02:00 [WRN] [User:] [TraceId:d35fa2e480ae561f1ba1dc8a40c6098e] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 14:00:40.246 +02:00 [WRN] [User:] [TraceId:d35fa2e480ae561f1ba1dc8a40c6098e] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 14:00:45.146 +02:00 [INF] [User:anonymous] [TraceId:d35fa2e480ae561f1ba1dc8a40c6098e] HTTP POST /api/auth/login responded 200 in 9463.9715 ms
+2026-12-11 14:00:45.146 +02:00 [INF] [User:anonymous] [TraceId:8e65bedb64a0685ad00ebbac733c32ce] HTTP POST /api/auth/login responded 200 in 1014.2814 ms
+2026-12-11 14:00:46.462 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:3aa8cdb72e75bd631a37857181903c2c] HTTP GET /api/moviesuggestions/view responded 200 in 1208.3612 ms
+2026-12-11 14:00:46.464 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:b7bf2aad5cebe2261be3b28593364eb9] HTTP GET /api/movies/view responded 200 in 983.8289 ms
+2026-12-11 14:00:50.741 +02:00 [WRN] [User:] [TraceId:e9fecdc02bdc34b0de98e9fce84f6509] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 14:00:50.884 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:e9fecdc02bdc34b0de98e9fce84f6509] HTTP GET /api/movies/12 responded 200 in 263.9469 ms
+2026-12-11 14:01:08.332 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:dec5e679c708c0a5912e24f80245afa3] HTTP POST /api/movies/update/12 responded 200 in 246.0559 ms
+2026-12-11 14:01:08.397 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:54496de9467d4f273b8d37dabe6610b5] HTTP GET /api/movies/12 responded 200 in 33.0418 ms
+2026-12-11 14:01:09.682 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:69544a62a1c2e0aa3bca6f612fd8e89b] HTTP GET /api/moviesuggestions/view responded 200 in 22.6865 ms
+2026-12-11 14:01:09.935 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:9ced091d45869dc22a51e5cb63401f47] HTTP GET /api/movies/view responded 200 in 22.2523 ms
+2026-12-11 14:01:27.777 +02:00 [INF] [User:] [TraceId:6f0297a4a981af51e7a3073fd6da2f9c] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:01:27.794 +02:00 [INF] [User:] [TraceId:6f0297a4a981af51e7a3073fd6da2f9c] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:01:28.071 +02:00 [INF] [User:] [TraceId:6f0297a4a981af51e7a3073fd6da2f9c] Received HTTP response headers after 262.2031ms - 200
+2026-12-11 14:01:28.078 +02:00 [INF] [User:] [TraceId:6f0297a4a981af51e7a3073fd6da2f9c] End processing HTTP request after 308.1301ms - 200
+2026-12-11 14:01:28.156 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:6f0297a4a981af51e7a3073fd6da2f9c] HTTP GET /api/tmdb/view responded 200 in 456.0834 ms
+2026-12-11 14:01:35.610 +02:00 [INF] [User:] [TraceId:1e211be87f9d59c09b8f03e1ff38660c] Start processing HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:01:35.616 +02:00 [INF] [User:] [TraceId:1e211be87f9d59c09b8f03e1ff38660c] Sending HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:01:35.804 +02:00 [INF] [User:] [TraceId:1e211be87f9d59c09b8f03e1ff38660c] Received HTTP response headers after 183.3664ms - 200
+2026-12-11 14:01:35.809 +02:00 [INF] [User:] [TraceId:1e211be87f9d59c09b8f03e1ff38660c] End processing HTTP request after 201.5514ms - 200
+2026-12-11 14:01:35.822 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:1e211be87f9d59c09b8f03e1ff38660c] HTTP GET /api/tmdb/550 responded 200 in 249.4615 ms
+2026-12-11 14:01:38.509 +02:00 [INF] [User:] [TraceId:c6871bad2fb6f9b80ed414637462fa77] Start processing HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:01:38.513 +02:00 [INF] [User:] [TraceId:c6871bad2fb6f9b80ed414637462fa77] Sending HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:01:38.594 +02:00 [INF] [User:] [TraceId:c6871bad2fb6f9b80ed414637462fa77] Received HTTP response headers after 77.7853ms - 200
+2026-12-11 14:01:38.599 +02:00 [INF] [User:] [TraceId:c6871bad2fb6f9b80ed414637462fa77] End processing HTTP request after 89.7594ms - 200
+2026-12-11 14:01:38.746 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:c6871bad2fb6f9b80ed414637462fa77] HTTP POST /api/tmdb/newTmdb responded 200 in 305.4320 ms
+2026-12-11 14:01:46.088 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:d8467661031ad89c78c953b5d481feff] HTTP GET /api/moviesuggestions/view responded 200 in 27.4840 ms
+2026-12-11 14:01:46.345 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:80bb06a0bff5335be874950dfa370a5d] HTTP GET /api/movies/view responded 200 in 17.5022 ms
+2026-12-11 14:03:44.065 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:03:44.461 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:03:46.308 +02:00 [WRN] [User:] [TraceId:7d8d2e60598dd8a09e46d5dfac637be7] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 14:03:47.628 +02:00 [WRN] [User:] [TraceId:55ab69d70fa3761e82b9a6913b62331a] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 14:03:50.763 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:7d8d2e60598dd8a09e46d5dfac637be7] HTTP GET /api/moviesuggestions/view responded 200 in 5260.9344 ms
+2026-12-11 14:03:50.763 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:a4eed906a2550717d22db1471b5fe80f] HTTP GET /api/movies/view responded 200 in 5150.2073 ms
+2026-12-11 14:03:50.763 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:55ab69d70fa3761e82b9a6913b62331a] HTTP GET /api/moviesuggestions/view responded 200 in 5260.8629 ms
+2026-12-11 14:04:04.475 +02:00 [INF] [User:] [TraceId:0477d0431f7fd59651914857dd0117b7] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:04:04.489 +02:00 [INF] [User:] [TraceId:0477d0431f7fd59651914857dd0117b7] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:04:04.752 +02:00 [INF] [User:] [TraceId:0477d0431f7fd59651914857dd0117b7] Received HTTP response headers after 250.1206ms - 200
+2026-12-11 14:04:04.761 +02:00 [INF] [User:] [TraceId:0477d0431f7fd59651914857dd0117b7] End processing HTTP request after 294.2175ms - 200
+2026-12-11 14:04:04.842 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:0477d0431f7fd59651914857dd0117b7] HTTP GET /api/tmdb/view responded 200 in 458.7515 ms
+2026-12-11 14:04:06.293 +02:00 [INF] [User:] [TraceId:357431eee97097d6fffdc64977a2c399] Start processing HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:04:06.297 +02:00 [INF] [User:] [TraceId:357431eee97097d6fffdc64977a2c399] Sending HTTP request GET https://api.themoviedb.org/3/movie/550
+2026-12-11 14:04:06.357 +02:00 [INF] [User:] [TraceId:357431eee97097d6fffdc64977a2c399] Received HTTP response headers after 55.4818ms - 200
+2026-12-11 14:04:06.364 +02:00 [INF] [User:] [TraceId:357431eee97097d6fffdc64977a2c399] End processing HTTP request after 72.722ms - 200
+2026-12-11 14:04:06.378 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:357431eee97097d6fffdc64977a2c399] HTTP GET /api/tmdb/550 responded 200 in 119.6859 ms
+2026-12-11 14:04:10.788 +02:00 [ERR] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:95798a6613e2fd88e9884120fa6ecb85] HTTP POST /api/tmdb/newTmdb responded 500 in 389.5649 ms
+2026-12-11 14:04:21.526 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:254d97bbdac559adf6756e60be15a912] HTTP GET /api/moviesuggestions/view responded 200 in 41.3553 ms
+2026-12-11 14:04:21.837 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:25a3adc70bdecd2405ad3be16729ece1] HTTP GET /api/movies/view responded 200 in 91.1352 ms
+2026-12-11 14:04:32.910 +02:00 [WRN] [User:] [TraceId:a2d77bdd45cb4b7545ae01eea34d0f41] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 14:04:33.053 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:a2d77bdd45cb4b7545ae01eea34d0f41] HTTP GET /api/movies/13 responded 200 in 285.6647 ms
+2026-12-11 14:04:34.651 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:b340556f60c3763a1e83b84810e929b1] HTTP GET /api/moviesuggestions/view responded 200 in 21.5974 ms
+2026-12-11 14:04:34.917 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:4bab650ffb8d52daaad8a6fcde76cd31] HTTP GET /api/movies/view responded 200 in 21.4759 ms
+2026-12-11 14:06:06.210 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:06:06.647 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:06:14.096 +02:00 [WRN] [User:] [TraceId:82b2e56bd2edaf5597714a171e93fa5c] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 14:06:17.055 +02:00 [WRN] [User:] [TraceId:f95eb2a937f30149dfa18b4cdefa6de8] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 14:06:20.702 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:82b2e56bd2edaf5597714a171e93fa5c] HTTP GET /api/movies/view responded 200 in 8260.0729 ms
+2026-12-11 14:06:20.702 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:f95eb2a937f30149dfa18b4cdefa6de8] HTTP GET /api/moviesuggestions/view responded 200 in 8260.0870 ms
+2026-12-11 14:06:41.790 +02:00 [INF] [User:] [TraceId:f439480405ab2be3143b44bc15607ab6] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:06:41.803 +02:00 [INF] [User:] [TraceId:f439480405ab2be3143b44bc15607ab6] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:06:42.178 +02:00 [INF] [User:] [TraceId:f439480405ab2be3143b44bc15607ab6] Received HTTP response headers after 362.7771ms - 200
+2026-12-11 14:06:42.184 +02:00 [INF] [User:] [TraceId:f439480405ab2be3143b44bc15607ab6] End processing HTTP request after 402.3468ms - 200
+2026-12-11 14:06:42.269 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:f439480405ab2be3143b44bc15607ab6] HTTP GET /api/tmdb/view responded 200 in 573.7728 ms
+2026-12-11 14:06:53.484 +02:00 [INF] [User:] [TraceId:275ed34d78c7fdf8d1233927ff3a8749] Start processing HTTP request GET https://api.themoviedb.org/3/movie/15951
+2026-12-11 14:06:53.489 +02:00 [INF] [User:] [TraceId:275ed34d78c7fdf8d1233927ff3a8749] Sending HTTP request GET https://api.themoviedb.org/3/movie/15951
+2026-12-11 14:06:53.685 +02:00 [INF] [User:] [TraceId:275ed34d78c7fdf8d1233927ff3a8749] Received HTTP response headers after 192.004ms - 200
+2026-12-11 14:06:53.690 +02:00 [INF] [User:] [TraceId:275ed34d78c7fdf8d1233927ff3a8749] End processing HTTP request after 207.6399ms - 200
+2026-12-11 14:06:53.704 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:275ed34d78c7fdf8d1233927ff3a8749] HTTP GET /api/tmdb/15951 responded 200 in 256.6331 ms
+2026-12-11 14:06:55.148 +02:00 [INF] [User:] [TraceId:e4cac6deab424d60b403da1ed24166e1] Start processing HTTP request GET https://api.themoviedb.org/3/movie/15951
+2026-12-11 14:06:55.153 +02:00 [INF] [User:] [TraceId:e4cac6deab424d60b403da1ed24166e1] Sending HTTP request GET https://api.themoviedb.org/3/movie/15951
+2026-12-11 14:06:55.288 +02:00 [INF] [User:] [TraceId:e4cac6deab424d60b403da1ed24166e1] Received HTTP response headers after 131.2621ms - 200
+2026-12-11 14:06:55.292 +02:00 [INF] [User:] [TraceId:e4cac6deab424d60b403da1ed24166e1] End processing HTTP request after 143.38ms - 200
+2026-12-11 14:06:55.934 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:e4cac6deab424d60b403da1ed24166e1] HTTP POST /api/tmdb/newTmdb responded 200 in 1148.7236 ms
+2026-12-11 14:06:59.064 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:a18a9de04cedeec1703280d549d74bcd] HTTP GET /api/moviesuggestions/view responded 200 in 47.1032 ms
+2026-12-11 14:06:59.289 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:75e7361d67d63a3073b03c1c7dafc782] HTTP GET /api/movies/view responded 200 in 19.9495 ms
+2026-12-11 14:07:01.525 +02:00 [WRN] [User:] [TraceId:111f73f821e46f028c196d84196b1b49] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 14:07:01.662 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:111f73f821e46f028c196d84196b1b49] HTTP GET /api/movies/14 responded 200 in 267.3571 ms
+2026-12-11 14:07:16.535 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:dc5f4046528bfc4909c0311128e1a8f7] HTTP POST /api/movies/update/14 responded 200 in 246.6796 ms
+2026-12-11 14:07:16.609 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:722b723975376abf4913a83cdcf439ba] HTTP GET /api/movies/14 responded 200 in 34.6297 ms
+2026-12-11 14:07:18.375 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:6a5d279c86a748cf7b1fe38c3dc0d4c0] HTTP GET /api/moviesuggestions/view responded 200 in 31.1345 ms
+2026-12-11 14:07:18.617 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:e60bee90a1d54c86766b6ae3c7c53df3] HTTP GET /api/movies/view responded 200 in 23.2270 ms
+2026-12-11 14:07:22.118 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:a78a0f23bcb78365692ba83cb702f5c9] HTTP POST /api/moviesuggestions/publish/14 responded 200 in 49.5778 ms
+2026-12-11 14:07:22.162 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:8dff2577a09b60a9524b1825d8825ba1] HTTP GET /api/moviesuggestions/view responded 200 in 11.2236 ms
+2026-12-11 14:07:22.420 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:5018f648901452ac87ba77b8030aaef7] HTTP GET /api/movies/view responded 200 in 12.5747 ms
+2026-12-11 14:07:28.232 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:a801f2d88837f422f086be0c8dffaed7] HTTP GET /api/movies/view responded 200 in 88.5087 ms
+2026-12-11 14:07:34.954 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:e4708d938d5880f25be3e66e478d16fb] HTTP GET /api/movies/view responded 200 in 75.9078 ms
+2026-12-11 14:07:48.470 +02:00 [INF] [User:anonymous] [TraceId:4b8ff8c64dba83ab44c73a788b80c2e8] HTTP POST /api/auth/logout responded 200 in 311.2153 ms
+2026-12-11 14:07:58.271 +02:00 [INF] [User:anonymous] [TraceId:aa7b59ba3b84c80c0af34ab06ccbabfb] HTTP POST /api/auth/login responded 200 in 802.0265 ms
+2026-12-11 14:07:58.604 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:91d561e6dff4e2393f14aed2784172e3] HTTP GET /api/movies/view responded 200 in 28.9721 ms
+2026-12-11 14:08:11.408 +02:00 [INF] [User:] [TraceId:0ab21549aab7f2d0b4dd2d5479d69dec] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:08:11.412 +02:00 [INF] [User:] [TraceId:0ab21549aab7f2d0b4dd2d5479d69dec] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 14:08:11.753 +02:00 [INF] [User:] [TraceId:0ab21549aab7f2d0b4dd2d5479d69dec] Received HTTP response headers after 336.9035ms - 200
+2026-12-11 14:08:11.758 +02:00 [INF] [User:] [TraceId:0ab21549aab7f2d0b4dd2d5479d69dec] End processing HTTP request after 349.8066ms - 200
+2026-12-11 14:08:11.764 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:0ab21549aab7f2d0b4dd2d5479d69dec] HTTP GET /api/tmdb/view responded 200 in 358.1153 ms
+2026-12-11 14:08:19.246 +02:00 [INF] [User:] [TraceId:0afff130eff9215334750255d50f98b1] Start processing HTTP request GET https://api.themoviedb.org/3/movie/1368337
+2026-12-11 14:08:19.250 +02:00 [INF] [User:] [TraceId:0afff130eff9215334750255d50f98b1] Sending HTTP request GET https://api.themoviedb.org/3/movie/1368337
+2026-12-11 14:08:19.411 +02:00 [INF] [User:] [TraceId:0afff130eff9215334750255d50f98b1] Received HTTP response headers after 157.3277ms - 200
+2026-12-11 14:08:19.415 +02:00 [INF] [User:] [TraceId:0afff130eff9215334750255d50f98b1] End processing HTTP request after 169.646ms - 200
+2026-12-11 14:08:19.420 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:0afff130eff9215334750255d50f98b1] HTTP GET /api/tmdb/1368337 responded 200 in 175.9447 ms
+2026-12-11 14:08:20.246 +02:00 [INF] [User:] [TraceId:1c2b887792dff9c3ba6b0d1d01b7e0b4] Start processing HTTP request GET https://api.themoviedb.org/3/movie/1368337
+2026-12-11 14:08:20.250 +02:00 [INF] [User:] [TraceId:1c2b887792dff9c3ba6b0d1d01b7e0b4] Sending HTTP request GET https://api.themoviedb.org/3/movie/1368337
+2026-12-11 14:08:20.338 +02:00 [INF] [User:] [TraceId:1c2b887792dff9c3ba6b0d1d01b7e0b4] Received HTTP response headers after 83.8949ms - 200
+2026-12-11 14:08:20.342 +02:00 [INF] [User:] [TraceId:1c2b887792dff9c3ba6b0d1d01b7e0b4] End processing HTTP request after 96.7981ms - 200
+2026-12-11 14:08:20.360 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:1c2b887792dff9c3ba6b0d1d01b7e0b4] HTTP POST /api/tmdb/newTmdb responded 200 in 124.8141 ms
+2026-12-11 14:08:24.764 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:b91abcb295eb766265e1191b3520030e] HTTP GET /api/movies/view responded 200 in 22.1083 ms
+2026-12-11 14:08:27.129 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:efc9278f77665dc4fd0642caa438ea3d] HTTP GET /api/movies/14 responded 200 in 26.6323 ms
+2026-12-11 14:08:29.627 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:a945194f1c353cfdcd64dc315392a835] HTTP GET /api/sessions/view responded 200 in 283.1102 ms
+2026-12-11 14:08:31.400 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:6d8583eb4aaa4c18521b647a08a57ed6] HTTP GET /api/movies/view responded 200 in 10.9114 ms
+2026-12-11 14:14:00.595 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:14:01.258 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:14:35.972 +02:00 [WRN] [User:] [TraceId:3120ed86d6988c482b84d62617eed3cb] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 14:14:39.560 +02:00 [WRN] [User:] [TraceId:3120ed86d6988c482b84d62617eed3cb] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 14:14:43.958 +02:00 [INF] [User:anonymous] [TraceId:3120ed86d6988c482b84d62617eed3cb] HTTP POST /api/Auth/login responded 200 in 8745.3233 ms
+2026-12-11 14:15:08.546 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:4fc0fb0d2d6886a813b9e2b006534ff0] HTTP GET //index.html responded 404 in 165.7747 ms
+2026-12-11 14:20:15.922 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:20:16.527 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:20:29.725 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:3ec9e3ae5c7650c8fc041a1b5bd45fe2] HTTP GET //index.html responded 404 in 431.6235 ms
+2026-12-11 14:23:27.589 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:23:28.255 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:23:32.652 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:2fb6213d9d13660da06aa374ad8958c9] HTTP GET //index.html responded 404 in 379.1112 ms
+2026-12-11 14:27:18.725 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:27:19.074 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:27:23.591 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:9eded09f6b7ce1ec3886ff843767f459] HTTP GET //index.html responded 404 in 445.8144 ms
+2026-12-11 14:27:57.882 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:27:58.330 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 14:28:14.846 +02:00 [WRN] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 14:28:14.917 +02:00 [INF] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] Start processing HTTP request GET https://api.themoviedb.org/3/movie/1
+2026-12-11 14:28:14.932 +02:00 [INF] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] Sending HTTP request GET https://api.themoviedb.org/3/movie/1
+2026-12-11 14:28:15.356 +02:00 [INF] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] Received HTTP response headers after 411.12ms - 404
+2026-12-11 14:28:15.371 +02:00 [INF] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] End processing HTTP request after 477.8959ms - 404
+2026-12-11 14:28:15.379 +02:00 [ERR] [User:] [TraceId:0c9a20674f58015ec0ec86bb97392b53] No tmdb movie found with specified id
+2026-12-11 14:28:15.436 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:0c9a20674f58015ec0ec86bb97392b53] HTTP GET /api/Tmdb/1 responded 404 in 2138.6666 ms
+2026-12-11 14:28:40.032 +02:00 [INF] [User:] [TraceId:15ce9812378415f21e8b7288ef39a1b6] Start processing HTTP request GET https://api.themoviedb.org/3/movie/2
+2026-12-11 14:28:40.037 +02:00 [INF] [User:] [TraceId:15ce9812378415f21e8b7288ef39a1b6] Sending HTTP request GET https://api.themoviedb.org/3/movie/2
+2026-12-11 14:28:40.305 +02:00 [INF] [User:] [TraceId:15ce9812378415f21e8b7288ef39a1b6] Received HTTP response headers after 263.1681ms - 200
+2026-12-11 14:28:40.310 +02:00 [INF] [User:] [TraceId:15ce9812378415f21e8b7288ef39a1b6] End processing HTTP request after 279.2124ms - 200
+2026-12-11 14:28:40.474 +02:00 [INF] [User:d0d47afa-af49-4d57-42b6-08df434c9869] [TraceId:15ce9812378415f21e8b7288ef39a1b6] HTTP GET /api/Tmdb/2 responded 200 in 481.3311 ms
+2026-12-11 16:39:19.052 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 16:39:19.326 +02:00 [WRN] [User:] [TraceId:] The WebRootPath was not found: C:\Users\Sonan\source\repos\ASP.NET\MoviesWeb\MoviesWeb.Server\wwwroot. Static files may be unavailable.
+2026-12-11 16:40:05.960 +02:00 [WRN] [User:] [TraceId:a4aa6831f6faad79c02a0aa36379dc32] You do not have a valid license key for the Lucky Penny software AutoMapper. This is allowed for development and testing scenarios. If you are running in production you are required to have a licensed version. Please visit https://luckypennysoftware.com to obtain a valid license.
+2026-12-11 16:40:06.987 +02:00 [WRN] [User:] [TraceId:a4aa6831f6faad79c02a0aa36379dc32] No store type was specified for the decimal property 'TicketPrice' on entity type 'MovieSession'. This will cause values to be silently truncated if they do not fit in the default precision and scale. Explicitly specify the SQL server column type that can accommodate all the values in 'OnModelCreating' using 'HasColumnType', specify precision and scale using 'HasPrecision', or configure a value converter using 'HasConversion'.
+2026-12-11 16:40:09.426 +02:00 [INF] [User:anonymous] [TraceId:a4aa6831f6faad79c02a0aa36379dc32] HTTP POST /api/auth/refresh-token responded 200 in 3716.1173 ms
+2026-12-11 16:40:10.075 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:9983080466d6444c0292288e9bd6d8eb] HTTP GET /api/movies/view responded 200 in 349.7894 ms
+2026-12-11 16:40:14.211 +02:00 [WRN] [User:] [TraceId:7fec8a00fb02459c06877ddd03ac031d] Compiling a query which loads related collections for more than one collection navigation, either via 'Include' or through projection, but no 'QuerySplittingBehavior' has been configured. By default, Entity Framework will use 'QuerySplittingBehavior.SingleQuery', which can potentially result in slow query performance. See https://go.microsoft.com/fwlink/?linkid=2134277 for more information. To identify the query that's triggering this warning call 'ConfigureWarnings(w => w.Throw(RelationalEventId.MultipleCollectionIncludeWarning))'.
+2026-12-11 16:40:14.266 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:7fec8a00fb02459c06877ddd03ac031d] HTTP GET /api/movies/3 responded 200 in 138.6107 ms
+2026-12-11 16:40:18.222 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:19b5b3ac797bb1dd1ca99f4b6fa78ec6] HTTP GET /api/movies/view responded 200 in 13.8402 ms
+2026-12-11 16:40:32.009 +02:00 [INF] [User:] [TraceId:caf938d75be15163ce574fc60fdb966e] Start processing HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 16:40:32.012 +02:00 [INF] [User:] [TraceId:caf938d75be15163ce574fc60fdb966e] Sending HTTP request GET https://api.themoviedb.org/3/search/movie?*
+2026-12-11 16:40:32.232 +02:00 [INF] [User:] [TraceId:caf938d75be15163ce574fc60fdb966e] Received HTTP response headers after 217.06ms - 200
+2026-12-11 16:40:32.234 +02:00 [INF] [User:] [TraceId:caf938d75be15163ce574fc60fdb966e] End processing HTTP request after 227.1649ms - 200
+2026-12-11 16:40:32.256 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:caf938d75be15163ce574fc60fdb966e] HTTP GET /api/tmdb/view responded 200 in 266.6618 ms
+2026-12-11 16:40:58.102 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:cf822d480a0f067ea0bb303dd4248a16] HTTP GET /api/movies/view responded 200 in 8.4802 ms
+2026-12-11 16:40:59.854 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:7cee852472a1833ec4cba031dd3542f6] HTTP GET /api/profile/me responded 200 in 20.7171 ms
+2026-12-11 16:41:03.795 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:a237231f42d0fb3aab3bf5d25ee6ce8d] HTTP GET /api/movies/view responded 200 in 5.1747 ms
+2026-12-11 16:41:12.512 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:df10ef9116aa2faa7a37fc19476111fa] HTTP GET /api/movies/view responded 200 in 36.3468 ms
+2026-12-11 16:41:19.811 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:9dba9c48f16521f07afc07c98fe6033a] HTTP GET /api/movies/view responded 200 in 4.1984 ms
+2026-12-11 16:41:22.145 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:d4dd4f7ff640c7196b0c999b0af46f08] HTTP GET /api/movies/view responded 200 in 23.9633 ms
+2026-12-11 16:41:22.789 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:7dcb8af2e651bffbc736feee26ee9f2f] HTTP GET /api/movies/view responded 200 in 31.1703 ms
+2026-12-11 16:41:24.282 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:b4a87f704a9952c931f45260ddf9053d] HTTP GET /api/movies/view responded 200 in 29.0677 ms
+2026-12-11 16:41:28.083 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:48c6d11c430585ee61bb491f729d350e] HTTP GET /api/movies/view responded 200 in 6.6118 ms
+2026-12-11 16:41:28.641 +02:00 [INF] [User:e97cdd05-b161-4171-7735-08df4c917e2e] [TraceId:016978a0640284046e65ba886199b4ff] HTTP GET /api/movies/view responded 200 in 3.5941 ms

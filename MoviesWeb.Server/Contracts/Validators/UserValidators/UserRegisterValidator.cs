@@ -3,7 +3,7 @@ using MoviesWeb.Server.Contracts.User;
 
 namespace MoviesWeb.Server.Contracts.Validators.UserValidators
 {
-    public class UserRegisterValidator: AbstractValidator<UserRegisterContract>
+    public class UserRegisterValidator : AbstractValidator<UserRegisterContract>
     {
         public UserRegisterValidator()
         {
@@ -18,7 +18,7 @@ namespace MoviesWeb.Server.Contracts.Validators.UserValidators
                 .Matches("[0-9]").WithMessage("Password must have at least one number.")
                 .Matches("[#?!@$%^&*-]").WithMessage("Password must have at least one special symbol.");
             RuleFor(u => u.ConfirmPassword).NotEmpty()
-               .Equal(x=>x.Password);
+               .Equal(x => x.Password);
 
             RuleFor(u => u.UserName).NotEmpty()
                .MinimumLength(2).MaximumLength(30);
@@ -26,7 +26,7 @@ namespace MoviesWeb.Server.Contracts.Validators.UserValidators
                .MinimumLength(2).MaximumLength(30);
 
             RuleFor(u => u.Age).NotEmpty()
-               .InclusiveBetween(16,120);
+               .InclusiveBetween(16, 120);
 
             RuleFor(u => u.Email).NotEmpty()
                 .MinimumLength(2).MaximumLength(40).EmailAddress();

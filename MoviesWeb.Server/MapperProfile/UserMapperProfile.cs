@@ -4,9 +4,9 @@ using Services.DTOs.User;
 
 namespace MoviesWeb.Server.MapperProfile
 {
-    public class UserMapperProfile: Profile
+    public class UserMapperProfile : Profile
     {
-        public UserMapperProfile() 
+        public UserMapperProfile()
         {
             CreateMap<UserRegisterContract, UserRegisterDTO>().ReverseMap();
             CreateMap<UserLoginContract, UserLoginDTO>().ReverseMap();

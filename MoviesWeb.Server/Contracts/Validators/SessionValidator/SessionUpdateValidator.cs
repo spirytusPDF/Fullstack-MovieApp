@@ -3,7 +3,7 @@ using MoviesWeb.Server.Contracts.Session;
 
 namespace MoviesWeb.Server.Contracts.Validators.SessionValidator
 {
-    public class SessionUpdateValidator: AbstractValidator<SessionUpdateContract>
+    public class SessionUpdateValidator : AbstractValidator<SessionUpdateContract>
     {
         public SessionUpdateValidator()
         {

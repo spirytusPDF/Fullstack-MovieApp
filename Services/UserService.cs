@@ -3,7 +3,6 @@ using Domain;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Services.DTOs.User;
-using System.Collections.Generic;
 
 namespace Services
 {
@@ -39,7 +38,7 @@ namespace Services
                 ("email") => query.OrderBy(u => u.Email),
                 ("username") => query.OrderBy(u => u.UserName),
                 (_) => query.OrderBy(u => u.Id),
-                
+
             };
 
             var totalItems = await query.CountAsync();
@@ -55,7 +54,7 @@ namespace Services
                 items.Add(await ToResponseAsync(user));
             }
 
-            return new (items, totalItems);
+            return new(items, totalItems);
         }
 
         public async Task<UserResponseDTO?> GetUserAsync(string id)
@@ -68,7 +67,7 @@ namespace Services
         public async Task<Result> AssignRoleAsync(string id, string role)
         {
             var user = await _userManager.FindByIdAsync(id);
-            if (user == null) return new Result() { IsSucces=false, Message="User not found" };
+            if (user == null) return new Result() { IsSucces = false, Message = "User not found" };
             if (role is not ("Manager" or "Admin"))
                 return new Result() { IsSucces = false, Message = "Role is invalid" };
 
@@ -76,7 +75,7 @@ namespace Services
                 return new Result() { IsSucces = true, Message = "" };
 
             var result = await _userManager.AddToRoleAsync(user, role);
-            if(!result.Succeeded)
+            if (!result.Succeeded)
                 return new Result() { IsSucces = false, Message = string.Join(" ", result.Errors.Select(error => error.Description)) };
 
             return new Result() { IsSucces = true, Message = "" };

@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.User;
 using Services;
@@ -11,10 +10,10 @@ namespace MoviesWeb.Server.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles ="Admin")]
+    [Authorize(Roles = "Admin")]
     public class UsersController(IMapper _mapper, UserService _userService) : ControllerBase
     {
-        
+
         [HttpGet("users")]
         public async Task<ActionResult<List<UserResponseDTO>>> GetUsersAsync([FromQuery] UserParamsContract userParams)
         {
@@ -36,7 +35,7 @@ namespace MoviesWeb.Server.Controllers
         public async Task<ActionResult<UserResponseDTO>> GetUserAsync(string id)
         {
             var user = await _userService.GetUserAsync(id);
-            if(user == null)
+            if (user == null)
             {
                 return NotFound();
             }
@@ -47,7 +46,7 @@ namespace MoviesWeb.Server.Controllers
         public async Task<IActionResult> AssignRoleAsync([FromQuery] string id, [FromQuery] string role)
         {
             var result = await _userService.AssignRoleAsync(id, role);
-            if(result.IsSucces) return Ok();
+            if (result.IsSucces) return Ok();
             else return BadRequest();
         }
         [HttpPut("roleRemove")]

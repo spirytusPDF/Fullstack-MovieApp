@@ -1,14 +1,10 @@
 ﻿using AutoMapper;
 using Domain;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Repositories.MovieRepo;
 using Repositories.Queries;
 using Services.DTOs.Movie;
 using Services.Helpers;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services
 {
@@ -51,7 +47,7 @@ namespace Services
         {
             var movie = await _movieRepository.GetOneAsync(id);
             if (movie == null) return new Result() { IsSucces = false, Message = "Couldn't find movie" };
-            if(movie.Sessions ==null|| movie.Sessions.Count > 0) return new Result() { IsSucces = false, Message = "Movie has planned sessions" };
+            if (movie.Sessions == null || movie.Sessions.Count > 0) return new Result() { IsSucces = false, Message = "Movie has planned sessions" };
             await _movieRepository.DeleteMovie(movie);
             var res = await _movieRepository.SaveChangesAsync();
             if (res) return new Result() { IsSucces = true };
@@ -69,9 +65,9 @@ namespace Services
 
         public async Task<Tuple<List<MovieResponseDTO>, int>> GetMoviesAsync(MovieParamsDTO parameters)
         {
-            
+
             var parametersOrg = _mapper.Map<MovieParameters>(parameters);
-            if(parameters.Page == null || parameters.Page <= 0) parametersOrg.Page = 1;
+            if (parameters.Page == null || parameters.Page <= 0) parametersOrg.Page = 1;
             if (parameters.PageSize == null || parameters.PageSize <= 0) parametersOrg.PageSize = 10;
             if (string.IsNullOrEmpty(parametersOrg.Sort)) parametersOrg.Sort = string.Empty;
 

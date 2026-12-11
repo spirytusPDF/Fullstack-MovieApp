@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Repositories.Queries
+﻿namespace Repositories.Queries
 {
     public class MovieParameters
     {
@@ -16,7 +12,7 @@ namespace Repositories.Queries
         public string? Sort { get; set; }
         public bool? IsPublished { get; set; }
 
-        public int Page { get; set; } 
+        public int Page { get; set; }
         public int PageSize { get; set; }
     }
 }

@@ -1,13 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Domain
+﻿namespace Domain
 {
     public class RefreshToken
     {
         public Guid Id { get; set; }
-        public string TokenHash {  get; set; }
+        public string TokenHash { get; set; }
         public DateTime CreatedAt { get; set; }
         public DateTime ExpiresAtUtc { get; set; }
         public DateTime? RevokeAtUtc { get; set; }

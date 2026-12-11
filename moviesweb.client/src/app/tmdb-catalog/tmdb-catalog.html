@@ -1,0 +1,77 @@
+<section class="tmdbCatalog">
+  <header class="catalogHeader">
+    <h1>TMDB Movie Catalog</h1>
+    <p>Search TMDB and suggest movies for our admins and managers to review.</p>
+  </header>
+
+  <form class="searchForm" (ngSubmit)="searchMovies()">
+    <label for="tmdb-movie-search">Movie name</label>
+    <div class="searchControls">
+      <input
+        id="tmdb-movie-search"
+        type="search"
+        name="searchQuery"
+        [(ngModel)]="searchQuery"
+        placeholder="Search TMDB movies..."
+        autocomplete="off">
+      <button type="submit" [disabled]="isLoading()">
+        {{ isLoading() ? 'Searching...' : 'Search' }}
+      </button>
+    </div>
+  </form>
+
+  @if (isLoading()) {
+    <div class="statusMessage" role="status">Searching TMDB...</div>
+  } @else if (errorMessage()) {
+    <div class="statusMessage errorMessage" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="searchMovies(currentPage())">Try again</button>
+    </div>
+  } @else if (hasSearched() && movies().length === 0) {
+    <p class="emptyState">No TMDB movies found. Try another name.</p>
+  } @else if (!hasSearched()) {
+    <p class="emptyState">Enter a movie name to search the TMDB catalog.</p>
+  }
+
+  @if (movies().length > 0) {
+    <div class="movieGrid">
+      @for (movie of movies(); track movie.id) {
+        <a class="movieCard" [routerLink]="['/tmdb', movie.id]">
+          @if (movie.posterPath) {
+            <img
+              class="moviePoster"
+              [src]="'https://image.tmdb.org/t/p/w500' + movie.posterPath"
+              [alt]="movie.title + ' poster'"
+              loading="lazy">
+          } @else {
+            <div class="posterPlaceholder" aria-label="No poster available">🎬</div>
+          }
+          <div class="movieInfo">
+            <h2>{{ movie.title }}</h2>
+            @if (movie.releaseDate) {
+              <span>{{ movie.releaseDate }}</span>
+            }
+            <span>★ {{ movie.voteAverage | number: '1.0-1' }}</span>
+            <p>{{ movie.overview || 'No overview available.' }}</p>
+            <span class="detailsPrompt">View details</span>
+          </div>
+        </a>
+      }
+    </div>
+
+    @if (totalPages() > 1) {
+      <nav class="pagination" aria-label="TMDB search pages">
+        <button type="button" (click)="goToPage(currentPage() - 1)" [disabled]="currentPage() <= 1">
+          Previous
+        </button>
+        <span>Page {{ currentPage() }} of {{ totalPages() }} · {{ totalResults() }} results</span>
+        <button
+          type="button"
+          (click)="goToPage(currentPage() + 1)"
+          [disabled]="currentPage() >= totalPages()">
+          Next
+        </button>
+      </nav>
+    }
+  }
+</section>

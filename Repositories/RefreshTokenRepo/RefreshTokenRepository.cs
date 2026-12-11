@@ -1,9 +1,6 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
 using Repositories.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Repositories.RefreshTokenRepo
 {
@@ -11,19 +8,19 @@ namespace Repositories.RefreshTokenRepo
     {
         public Task AddAsync(RefreshToken refreshToken)
         {
-           _context.Add(refreshToken);
+            _context.Add(refreshToken);
             return _context.SaveChangesAsync();
         }
 
         public async Task<RefreshToken?> GetByHashAsync(string hash)
         {
-           return await _context.RefreshTokens.FirstOrDefaultAsync(x=>x.TokenHash == hash);
+            return await _context.RefreshTokens.FirstOrDefaultAsync(x => x.TokenHash == hash);
         }
 
         public Task RevokeAsync(string hash)
         {
-            var refreshToken =  _context.RefreshTokens.FirstOrDefault(x=> x.TokenHash == hash);
-            if(refreshToken != null)
+            var refreshToken = _context.RefreshTokens.FirstOrDefault(x => x.TokenHash == hash);
+            if (refreshToken != null)
             {
                 refreshToken.RevokeAtUtc = DateTime.UtcNow;
                 _context.Update(refreshToken);
@@ -41,6 +38,6 @@ namespace Repositories.RefreshTokenRepo
             return count > 0;
         }
 
-        
+
     }
 }

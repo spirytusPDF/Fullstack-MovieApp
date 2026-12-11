@@ -3,10 +3,11 @@ using MoviesWeb.Server.Contracts.Movie;
 
 namespace MoviesWeb.Server.Contracts.Validators.MovieValidators
 {
-    public class MovieParamsValidator: AbstractValidator<MovieParamsContract>
+    public class MovieParamsValidator : AbstractValidator<MovieParamsContract>
     {
-        public MovieParamsValidator() {
-            RuleFor(m=>m.Id).GreaterThanOrEqualTo(1);
+        public MovieParamsValidator()
+        {
+            RuleFor(m => m.Id).GreaterThanOrEqualTo(1);
             RuleFor(m => m.Title).MinimumLength(2);
             RuleFor(m => m.Genre).MinimumLength(2);
             RuleFor(m => m.ReleaseYear).MinimumLength(3);

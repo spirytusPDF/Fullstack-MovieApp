@@ -1,12 +1,9 @@
 ﻿using Microsoft.EntityFrameworkCore.Diagnostics;
-using System;
-using System.Collections.Generic;
 using System.Data.Common;
-using System.Text;
 
 namespace Repositories
 {
-    public class QueryTimingInterceptor: DbCommandInterceptor
+    public class QueryTimingInterceptor : DbCommandInterceptor
     {
         public override ValueTask<DbDataReader> ReaderExecutedAsync(
         DbCommand command,

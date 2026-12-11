@@ -1,11 +1,9 @@
 ﻿using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.Session;
 using Services;
-using Services.DTOs.Movie;
 using Services.DTOs.MovieSession;
 using System.Text.Json;
 

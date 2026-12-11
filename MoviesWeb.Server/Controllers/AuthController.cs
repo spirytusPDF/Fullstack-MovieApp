@@ -1,12 +1,10 @@
 ﻿using AutoMapper;
-using Domain;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.User;
 using Services;
 using Services.DTOs.User;
-using System.Security.Claims;
 
 namespace MoviesWeb.Server.Controllers
 {
@@ -14,10 +12,10 @@ namespace MoviesWeb.Server.Controllers
     [ApiController]
     public class AuthController(IValidator<UserRegisterContract> _registerValidator,
         IValidator<UserLoginContract> _loginValidator,
-        IMapper _mapper,IdentityAuthService _authService) : ControllerBase
-        
+        IMapper _mapper, IdentityAuthService _authService) : ControllerBase
+
     {
-        
+
 
         [HttpPost("signup")]
 
@@ -46,14 +44,14 @@ namespace MoviesWeb.Server.Controllers
 
             return Ok(new { token = result.Token, expTime = result.ExpirationTimeUtc, refreshToken = result.RefreshToken, refreshExpiration = result.RefreshExpirationTimeUtc });
         }
-        
+
         [HttpPost("logout")]
         public async Task<IActionResult> LogOut([FromBody] RefreshTokenRequest data, [FromServices] IValidator<RefreshTokenRequest> validator)
         {
             var validationresult = validator.Validate(data);
             if (!validationresult.IsValid) return BadRequest(new { errors = validationresult.Errors });
             await _authService.LogoutAsync(data.RefreshToken);
-            
+
             return Ok();
         }
 
@@ -64,18 +62,18 @@ namespace MoviesWeb.Server.Controllers
         {
             var validationresult = validator.Validate(data);
             if (!validationresult.IsValid) return BadRequest(new { errors = validationresult.Errors });
-           
+
             var result = await _authService.RefreshTokenAsync(data.RefreshToken);
-            if (result == null )
+            if (result == null)
                 return Unauthorized();
             if (!result.Success)
                 return Unauthorized(new { errors = result.Errors });
 
-            
+
             return Ok(new { token = result.Token, expTime = result.ExpirationTimeUtc, refreshToken = result.RefreshToken, refreshExpiration = result.RefreshExpirationTimeUtc });
         }
-        
 
-        
+
+
     }
 }

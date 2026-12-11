@@ -1,7 +1,6 @@
 ﻿using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.Movie;
 using Services;
@@ -66,7 +65,7 @@ namespace MoviesWeb.Server.Controllers
             else return Ok();
         }
 
-        
+
         private bool CanManageUnpublishedMovies() =>
            User.IsInRole("Admin") || User.IsInRole("Manager");
     }

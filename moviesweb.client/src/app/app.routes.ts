@@ -11,6 +11,8 @@ import { AddSessionForm } from './add-session-form/add-session-form';
 import { AuthService } from './services/auth-service';
 import { UpdateUserForm } from './update-user-form/update-user-form';
 import { AdminUsers } from './admin-users/admin-users';
+import { TmdbCatalog } from './tmdb-catalog/tmdb-catalog';
+import { TmdbMovieDisplay } from './tmdb-movie-display/tmdb-movie-display';
 
 const requireAuth: CanActivateFn = () => {
   const authService = inject(AuthService);
@@ -44,6 +46,8 @@ export const routes: Routes = [
   { path: 'updateUser', component: UpdateUserForm, canActivate: [requireAuth] },
   { path: 'admin/users', component: AdminUsers, canActivate: [requireAdmin] },
   { path: 'all', component: Cathalog, canActivate: [requireAuth] },
+  { path: 'tmdb', component: TmdbCatalog, canActivate: [requireAuth] },
+  { path: 'tmdb/:id', component: TmdbMovieDisplay, canActivate: [requireAuth] },
   { path: 'newMovie', component: AddMovieForm, canActivate: [requireAuth] },
   { path: 'newSession/:movieId', component: AddSessionForm, canActivate: [requireAdmin] },
   { path: 'sessions', component: SessionDisplay, canActivate: [requireAuth] },

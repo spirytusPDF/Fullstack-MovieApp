@@ -51,16 +51,16 @@ namespace MoviesWeb.Server.Controllers
 
         [Authorize(Roles = "Admin, Manager")]
         [HttpPost("newMovie")]
-        public async Task<IActionResult> AddMovie([FromBody]AddMovieContract contract)
+        public async Task<IActionResult> AddMovie([FromBody] AddMovieContract contract)
         {
             var valid = _addValidator.Validate(contract);
-            if(!valid.IsValid) return BadRequest(valid.Errors);
+            if (!valid.IsValid) return BadRequest(valid.Errors);
             var dto = _mapper.Map<MovieCreateDTO>(contract);
             var res = await _movieService.AddMovieAsync(dto, true);
-            if (!res.IsSucces ) return StatusCode(500,res.Message);
+            if (!res.IsSucces) return StatusCode(500, res.Message);
             else return Ok();
         }
-        
+
 
         [Authorize(Roles = "Admin, Manager")]
         [HttpPost("update/{id:int:min(1)}")]
@@ -84,6 +84,6 @@ namespace MoviesWeb.Server.Controllers
             else return Ok();
         }
 
-       
+
     }
 }

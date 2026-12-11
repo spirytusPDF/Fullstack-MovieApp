@@ -1,9 +1,9 @@
 ﻿using AutoMapper;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.User;
+using Serilog;
 using Services;
 using Services.DTOs.User;
 using System.Security.Claims;
@@ -31,15 +31,28 @@ namespace MoviesWeb.Server.Controllers
         public async Task<IActionResult> ChangePassword([FromBody] UpdatePasswordContract updatePassword, [FromServices] IValidator<UpdatePasswordContract> validator)
         {
             var validationresult = validator.Validate(updatePassword);
-            if (!validationresult.IsValid) return BadRequest(new { errors = validationresult.Errors });
+            if (!validationresult.IsValid)
+            {
+                Log.Warning("Validation didn't pass");
+                return BadRequest(new { errors = validationresult.Errors });
+            }
+
             var user = _mapper.Map<UpdatePasswordDto>(updatePassword);
             var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
             if (!Guid.TryParse(userId, out var parsedUserId))
+            {
+                Log.Warning("Guid is not right formed");
                 return Unauthorized();
+            }
+
             user.Id = parsedUserId;
             var result = await _identityAuthService.ChangePasswordAsync(user);
             if (!result.Success)
+            {
+                Log.Warning("Could't change password on service level");
                 return BadRequest(new { errors = result.Errors });
+            }
+
 
             return Ok();
         }

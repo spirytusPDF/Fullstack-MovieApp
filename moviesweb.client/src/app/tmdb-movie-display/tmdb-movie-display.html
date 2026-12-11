@@ -1,0 +1,54 @@
+<section class="tmdbDetail">
+  @if (isLoading()) {
+    <div class="statusCard" role="status">Loading TMDB movie...</div>
+  } @else if (errorMessage()) {
+    <div class="statusCard errorMessage" role="alert">
+      <p>{{ errorMessage() }}</p>
+      <button type="button" (click)="loadMovie()">Try again</button>
+    </div>
+  } @else if (movie(); as currentMovie) {
+    <a class="backLink" routerLink="/tmdb">Back to TMDB search</a>
+    <article class="movieCard">
+      <div class="posterColumn">
+        @if (currentMovie.posterPath) {
+          <img
+            class="poster"
+            [src]="'https://image.tmdb.org/t/p/w500' + currentMovie.posterPath"
+            [alt]="currentMovie.title + ' poster'">
+        } @else {
+          <div class="posterPlaceholder">🎬</div>
+        }
+        <div class="rating">★ {{ currentMovie.voteAverage | number: '1.0-1' }} / 10</div>
+      </div>
+
+      <div class="movieInfo">
+        <h1>{{ currentMovie.title }}</h1>
+        <div class="metadata">
+          @if (currentMovie.releaseDate) {
+            <span>Release date: {{ currentMovie.releaseDate }}</span>
+          }
+          @if (currentMovie.genre) {
+            <span>{{ currentMovie.genre }}</span>
+          }
+        </div>
+        <h2>Overview</h2>
+        <p>{{ currentMovie.overview || 'No overview available.' }}</p>
+
+        @if (suggestionError()) {
+          <p class="errorMessage" role="alert">{{ suggestionError() }}</p>
+        }
+        @if (suggestionSubmitted()) {
+          <p class="successMessage" role="status">Added to suggestions for admins and managers.</p>
+        } @else {
+          <button
+            class="suggestButton"
+            type="button"
+            [disabled]="isSubmittingSuggestion()"
+            (click)="suggestMovie()">
+            {{ isSubmittingSuggestion() ? 'Adding suggestion...' : 'Suggest this movie' }}
+          </button>
+        }
+      </div>
+    </article>
+  }
+</section>

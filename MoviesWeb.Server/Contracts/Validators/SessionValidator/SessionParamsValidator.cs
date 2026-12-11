@@ -5,7 +5,7 @@ namespace MoviesWeb.Server.Contracts.Validators.SessionValidator
 {
     public class SessionParamsValidator : AbstractValidator<SessionParamsContract>
     {
-        public SessionParamsValidator() 
+        public SessionParamsValidator()
         {
 
             RuleFor(s => s.StartsAt).NotEmpty().ExclusiveBetween(DateTime.Now, DateTime.Now.AddYears(1))

@@ -1,10 +1,7 @@
-﻿using Domain;
-using Services.DTOs.Comments;
+﻿using AutoMapper;
+using Domain;
 using Repositories.CommentsRepo;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using AutoMapper;
+using Services.DTOs.Comments;
 
 namespace Services
 {
@@ -25,8 +22,8 @@ namespace Services
             comment.Posted = DateTime.Now;
             await _commentRepository.AddCommentAsync(comment);
             var res = await _commentRepository.SaveChangesAsync();
-            if(res) return new Result() { IsSucces=true };
-            else return new Result() {IsSucces=false, Message="Couldn't add a comment" };
+            if (res) return new Result() { IsSucces = true };
+            else return new Result() { IsSucces = false, Message = "Couldn't add a comment" };
         }
         public async Task<CommentDeleteOutcome> DeleteComment(int id, Guid userId, bool canDeleteAny)
         {

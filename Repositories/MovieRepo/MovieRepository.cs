@@ -1,11 +1,7 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
 using Repositories.Contexts;
-using Repositories.Queries;
-using System;
-using System.Collections.Generic;
 using System.Linq.Expressions;
-using System.Text;
 
 namespace Repositories.MovieRepo
 {
@@ -16,7 +12,7 @@ namespace Repositories.MovieRepo
         {
             try
             {
-               await _context.Movies.AddAsync(movie);
+                await _context.Movies.AddAsync(movie);
 
             }
             catch (Exception ex)
@@ -42,10 +38,13 @@ namespace Repositories.MovieRepo
         {
             return await _context.Movies.Include(m => m.MovieComments)
                 .ThenInclude(c => c.user)
-                .Include(m=>m.Sessions)
+                .Include(m => m.Sessions)
                 .FirstOrDefaultAsync(m => m.Id == id);
         }
-
+        public async Task<Movie?> GetByTmdbIdAsync(int tmdbId)
+        {
+            return await _context.Movies.FirstOrDefaultAsync(m => m.TmdbId == tmdbId);
+        }
         public async Task<Tuple<List<Movie>, int>> GetPagedMoviesAsync(Expression<Func<Movie, bool>> predicate, int page, int size, string sort)
         {
             var query = _context.Movies.Where(predicate);
@@ -60,7 +59,7 @@ namespace Repositories.MovieRepo
                 _ => query.OrderBy(m => m.Title).ThenBy(m => m.Id)
             };
             query = query.Skip((page - 1) * size).Take(size).Include(m => m.MovieComments);
-            return  new (await query.ToListAsync(), totalSize);
+            return new(await query.ToListAsync(), totalSize);
         }
 
         public async Task UpdateMovieAsync(Movie movie)
@@ -77,7 +76,7 @@ namespace Repositories.MovieRepo
                     oldMovie.PosterUrl = movie.PosterUrl;
                     oldMovie.MovieUrl = movie.MovieUrl;
                     oldMovie.Duration = movie.Duration;
-                    
+
                 }
             }
             catch (Exception ex)
@@ -85,6 +84,8 @@ namespace Repositories.MovieRepo
                 Console.WriteLine(ex.Message);
             }
         }
+
+
 
         public async Task<bool> SaveChangesAsync()
         {

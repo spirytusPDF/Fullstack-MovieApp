@@ -3,9 +3,9 @@ using MoviesWeb.Server.Contracts.User;
 
 namespace MoviesWeb.Server.Contracts.Validators.UserValidators
 {
-    public class UserLoginValidator:AbstractValidator<UserLoginContract>
+    public class UserLoginValidator : AbstractValidator<UserLoginContract>
     {
-        public UserLoginValidator() 
+        public UserLoginValidator()
         {
 
             RuleFor(u => u.Password).NotEmpty()
