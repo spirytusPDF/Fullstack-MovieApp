@@ -22,7 +22,7 @@ P.S. Angular frontend was 50/50 made by hands. I established base and added spec
 
 1. **Clone the repository**
    ```bash
-   git clone [https://github.com/spirytusPDF/Fullstack-MovieApp.git](https://github.com/spirytusPDF/Fullstack-MovieApp.git)
+   git clone git clone https://github.com/spirytusPDF/Fullstack-MovieApp.git
    cd Fullstack-MovieApp
 
 2.Configure environment variables / appsettings.json
