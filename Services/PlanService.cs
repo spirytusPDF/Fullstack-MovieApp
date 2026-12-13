@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Logging;
 using Repositories.PlanRepo;
 using Services.DTOs.PLans;
 using Stripe;
@@ -10,7 +11,7 @@ using Stripe.Checkout;
 namespace Services
 {
     public class PlanService(IPlanRepository _planRepository, UserManager<User> _userManager,
-        IConfiguration _configuration)
+        IConfiguration _configuration, ILogger<TmdbService> _logger)
     {
         public async Task<UserSubscriptionDto> GetUserSubscriptionAsync(string userId)
         {
@@ -23,6 +24,7 @@ namespace Services
                 user.PlanExpiresAtUtc.HasValue &&
                 user.PlanExpiresAtUtc < DateTime.UtcNow)
             {
+                _logger.LogInformation($"Subscription plan of user {user.Login} just got rolled to free");
                 var freePlan = await _planRepository.GetByTierAsync(Domain.PlanTier.Free);
                 user.PlanId = freePlan!.Id;
                 user.Plan = freePlan;
@@ -31,7 +33,11 @@ namespace Services
                 user.SubscriptionCancelAtPeriodEnd = false;
                 var updateResult = await _userManager.UpdateAsync(user);
                 if (!updateResult.Succeeded)
+                {
+                    _logger.LogWarning($"Could not update the expired subscription.");
                     throw new InvalidOperationException("Could not update the expired subscription.");
+                }
+                    
             }
 
             return new UserSubscriptionDto()
@@ -132,7 +138,11 @@ namespace Services
             if (string.IsNullOrEmpty(user.StripeSubscriptionId) ||
                 user.PlanId is null ||
                 user.SubscriptionCancelAtPeriodEnd)
+            {
+                _logger.LogWarning($"There is no active subscription to cancel for {user.Login}.");
                 throw new InvalidOperationException("There is no active subscription to cancel.");
+            }
+               
 
             var stripeSubService = new Stripe.SubscriptionService();
             var subscription = await stripeSubService.UpdateAsync(user.StripeSubscriptionId, new SubscriptionUpdateOptions
@@ -144,7 +154,11 @@ namespace Services
             user.SubscriptionCancelAtPeriodEnd = true;
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
+            {
+                _logger.LogWarning($"Could not update the subscription cancellation.");
                 throw new InvalidOperationException("Could not update the subscription cancellation.");
+            }
+                
         }
 
         public async Task ContinueSubscriptionAsync(string userId)
@@ -155,7 +169,11 @@ namespace Services
             if (string.IsNullOrEmpty(user.StripeSubscriptionId) ||
                 user.PlanId is null ||
                 !user.SubscriptionCancelAtPeriodEnd)
+            {
+                _logger.LogWarning($"There is no cancelled subscription to contrinue for {user.Login}.");
                 throw new InvalidOperationException("There is no cancelled subscription to continue.");
+            }
+               
 
             var stripeSubService = new Stripe.SubscriptionService();
             var subscription = await stripeSubService.UpdateAsync(user.StripeSubscriptionId, new SubscriptionUpdateOptions
@@ -167,7 +185,10 @@ namespace Services
             user.SubscriptionCancelAtPeriodEnd = false;
             var result = await _userManager.UpdateAsync(user);
             if (!result.Succeeded)
-                throw new InvalidOperationException("Could not continue the subscription.");
+            {
+                _logger.LogWarning($"Could not update the subscription cancellation.");
+                throw new InvalidOperationException("Could not update the subscription cancellation.");
+            }
         }
     }
 }
