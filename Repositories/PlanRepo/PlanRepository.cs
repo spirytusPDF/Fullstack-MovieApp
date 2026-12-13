@@ -1,10 +1,6 @@
 ﻿using Domain;
 using Microsoft.EntityFrameworkCore;
 using Repositories.Contexts;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Timers;
 
 namespace Repositories.PlanRepo
 {
@@ -12,7 +8,7 @@ namespace Repositories.PlanRepo
     {
         public async Task<SubscriptionPlan?> GetByStripePriceIdAsync(string priceId)
         {
-           return await _context.SubscriptionPlans.FirstOrDefaultAsync(s=>s.PriceId == priceId);
+            return await _context.SubscriptionPlans.FirstOrDefaultAsync(s => s.PriceId == priceId);
         }
 
         public async Task<SubscriptionPlan?> GetByTierAsync(PlanTier tier)

@@ -1,6 +1,5 @@
 ﻿using AutoMapper;
 using Domain;
-using Microsoft.AspNet.Identity;
 using Microsoft.EntityFrameworkCore;
 using Repositories.MovieRepo;
 using Repositories.Queries;
@@ -80,14 +79,14 @@ namespace Services
                 EF.Functions.Like(x.Genre, $"%{parametersOrg.Key}%") ||
                 EF.Functions.Like(x.Description, $"%{parametersOrg.Key}%")) &&
                 (!parametersOrg.IsPublished.HasValue || x.IsPublished == parametersOrg.IsPublished.Value) &&
-                x.RequiredPlanTier<=maxTier,
+                x.RequiredPlanTier <= maxTier,
                 parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
 
                 return new(_mapper.Map<List<MovieResponseDTO>>(moviesByKey.Item1), moviesByKey.Item2);
             }
 
             var filter = await ExpressionFilterBuilder.BuildFilter<Movie, MovieParameters>(parametersOrg);
-           
+
             var movies = await _movieRepository.GetPagedMoviesAsync(filter, parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
             return new(_mapper.Map<List<MovieResponseDTO>>(movies.Item1), movies.Item2);
         }

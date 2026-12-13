@@ -38,14 +38,14 @@ namespace Repositories.Contexts
             Name = "Free",
             TierLevel = PlanTier.Free,
             Price = 0,
-            PriceId = null 
+            PriceId = null
         },
         new SubscriptionPlan
         {
             Id = 2,
             Name = "Standard",
             TierLevel = PlanTier.Standard,
-            Price =5,
+            Price = 5,
             PriceId = "price_1UlsDjJnlNi8bdy7so8DN4uW"
         },
         new SubscriptionPlan

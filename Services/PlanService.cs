@@ -6,9 +6,6 @@ using Repositories.PlanRepo;
 using Services.DTOs.PLans;
 using Stripe;
 using Stripe.Checkout;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Services
 {
@@ -37,7 +34,8 @@ namespace Services
                     throw new InvalidOperationException("Could not update the expired subscription.");
             }
 
-            return new UserSubscriptionDto() { 
+            return new UserSubscriptionDto()
+            {
                 PlanName = user.Plan?.Name ?? "Free",
                 TierLevel = user.Plan?.TierLevel ?? Domain.PlanTier.Free,
                 ExpiresAtUtc = user.PlanExpiresAtUtc,
@@ -76,7 +74,7 @@ namespace Services
                         Quantity = 1
                     }
                 ],
-               
+
                 Metadata = new Dictionary<string, string>
                 {
                     { "userId", user.Id.ToString() },
@@ -87,7 +85,7 @@ namespace Services
             var service = new SessionService();
             Session session = await service.CreateAsync(options);
 
-            return session.Url; 
+            return session.Url;
         }
 
         public async Task HandleWebhookAsync(string json, string stripeSignature)

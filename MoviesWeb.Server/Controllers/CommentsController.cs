@@ -17,17 +17,15 @@ namespace MoviesWeb.Server.Controllers
     {
         [Authorize]
         [HttpPost]
-        public async Task<IActionResult> AddComment(AddCommentContract contract, [FromQuery] int movieId, [FromQuery] string userId)
+        public async Task<IActionResult> AddComment(AddCommentContract contract, [FromQuery] int movieId)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? User.FindFirstValue("sub");
+            if (!Guid.TryParse(userId, out var parsedUserId)) return Unauthorized();
             var valid = _addValidator.Validate(contract);
             if (!valid.IsValid) return BadRequest(valid.Errors);
 
             var comment = _mapper.Map<CommentCreateDTO>(contract);
-            if (Guid.TryParse(userId, out Guid result))
-            {
-                comment.UserId = result;
-            }
-            else return BadRequest(new { res = "User id is poorly written" });
+            comment.UserId = parsedUserId;
             comment.MovieId = movieId;
             var res = await _commentService.AddCommentAsync(comment);
             if (!res.IsSucces) return StatusCode(500, res.Message);

@@ -13,7 +13,7 @@ namespace MoviesWeb.Server.Contracts.Movie
         public double? Rating { get; set; }
         public string? Sort { get; set; }
         public bool? IsPublished { get; set; }
-        public PlanTier MaxPlanTier {  get; set; } = PlanTier.Premium;
+        public PlanTier MaxPlanTier { get; set; } = PlanTier.Premium;
 
         public int? Page { get; set; }
         public int? PageSize { get; set; }

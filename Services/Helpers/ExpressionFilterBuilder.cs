@@ -74,7 +74,7 @@ namespace Services.Helpers
 
 
             }
-            
+
 
             if (result == null) return x => true;
 

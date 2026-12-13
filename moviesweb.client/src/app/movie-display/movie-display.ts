@@ -211,8 +211,7 @@ export class MovieDisplay implements OnInit {
     this.commentError.set(null);
     this.commentService.addComment(
       { title, text },
-      movie.id,
-      user.id
+      movie.id
     ).subscribe({
       next: () => {
         this.commentForm.reset();

@@ -29,7 +29,7 @@ namespace MoviesWeb.Server.Controllers
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
             var userPlan = await _subscriptionService.GetUserSubscriptionAsync(userId);
-            if(userPlan == null)
+            if (userPlan == null)
                 return Unauthorized();
 
             var movie = await _movieService.GetMovieAsync(id, Domain.PlanTier.Premium);
@@ -54,7 +54,7 @@ namespace MoviesWeb.Server.Controllers
             var parametersDto = _mapper.Map<MovieParamsDTO>(parameters);
             parametersDto.IsPublished = true;
 
-            
+
             var (items, totalCount) = await movieService.GetMoviesAsync(parametersDto, parameters.MaxPlanTier);
             var metadata = new
             {
