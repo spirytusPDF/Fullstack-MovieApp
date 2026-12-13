@@ -1,7 +1,8 @@
 import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ReactiveFormsModule, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { MovieResponse, MovieUpdate } from '../../DTOs/movie.model';
+import { MovieResponse, MovieUpdate, PlanTier } from '../../DTOs/movie.model';
 import { CommentResponse } from '../../DTOs/comments.model';
 import { MovieService } from '../services/movie-service';
 import { CommentService } from '../services/comment-service';
@@ -35,6 +36,7 @@ export class MovieDisplay implements OnInit {
   }
   isLoading = signal<boolean>(true);
   errorMessage: string | null = null;
+  accessDenied = signal(false);
   isEditing = signal(false);
   isSaving = signal(false);
   isDeletingMovie = signal(false);
@@ -46,6 +48,7 @@ export class MovieDisplay implements OnInit {
   deleteCommentError = signal<string | null>(null);
 
   movie = signal<MovieResponse | undefined>(undefined);
+  readonly PlanTier = PlanTier;
   private id = 0;
   commentForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(50)]],
@@ -58,7 +61,8 @@ export class MovieDisplay implements OnInit {
     rating: [8, [Validators.required, Validators.min(0.1), Validators.max(10)]],
     duration: ['', [Validators.required, Validators.pattern(/^(?:[01]?\d|20)h\s*(?:[0-5]?\d|60)m$/)]],
     posterUrl: [''],
-    movieUrl: ['']
+    movieUrl: [''],
+    requiredPlanTier: [PlanTier.Free]
   });
 
   ngOnInit(): void {
@@ -78,6 +82,7 @@ export class MovieDisplay implements OnInit {
   loadMovie(): void {
     this.isLoading.set(true);
     this.errorMessage = null;
+    this.accessDenied.set(false);
 
     this.movieService.getMovieById(this.id).subscribe({
       next: (data: MovieResponse) => {
@@ -86,7 +91,15 @@ export class MovieDisplay implements OnInit {
       },
       error: (err) => {
         console.error('Error fetching movie:', err);
-        this.errorMessage = 'Failed to load movie. Please try again later.';
+        if (err instanceof HttpErrorResponse && err.status === 403) {
+          const message = err.error?.message;
+          this.errorMessage = typeof message === 'string'
+            ? message
+            : 'A higher subscription plan is required to watch this movie.';
+          this.accessDenied.set(true);
+        } else {
+          this.errorMessage = 'Failed to load movie. Please try again later.';
+        }
         this.isLoading.set(false);
       }
     });
@@ -103,7 +116,8 @@ export class MovieDisplay implements OnInit {
       rating: movie.rating,
       duration: movie.duration,
       posterUrl: movie.posterUrl ?? '',
-      movieUrl: movie.movieUrl ?? ''
+      movieUrl: movie.movieUrl ?? '',
+      requiredPlanTier: movie.requiredPlanTier
     });
     this.editError.set(null);
     this.isEditing.set(true);
@@ -125,7 +139,8 @@ export class MovieDisplay implements OnInit {
       rating: value.rating,
       duration: value.duration.trim(),
       posterUrl: value.posterUrl.trim() || null,
-      movieUrl: value.movieUrl.trim() || null
+      movieUrl: value.movieUrl.trim() || null,
+      requiredPlanTier: value.requiredPlanTier
     };
 
     this.isSaving.set(true);

@@ -1,4 +1,6 @@
-﻿namespace Services.DTOs.Movie
+﻿using Domain;
+
+namespace Services.DTOs.Movie
 {
     public class UpdateMovieDTO
     {
@@ -10,5 +12,6 @@
         public string Duration { get; set; }
         public string? PosterUrl { get; set; }
         public string? MovieUrl { get; set; }
+        public PlanTier RequiredPlanTier { get; set; } = PlanTier.Free;
     }
 }

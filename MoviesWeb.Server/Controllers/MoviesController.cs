@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.Movie;
 using Services;
 using Services.DTOs.Movie;
+using System.Security.Claims;
 using System.Text.Json;
 
 namespace MoviesWeb.Server.Controllers
@@ -14,7 +15,8 @@ namespace MoviesWeb.Server.Controllers
     public class MoviesController(MovieService movieService
         , IValidator<AddMovieContract> _addValidator,
         IValidator<UpdateMovieContract> _updateValidator,
-        IMapper _mapper) : ControllerBase
+        IMapper _mapper,
+        PlanService _subscriptionService) : ControllerBase
     {
         private readonly MovieService _movieService = movieService;
 
@@ -23,10 +25,27 @@ namespace MoviesWeb.Server.Controllers
         [HttpGet("{id:int:min(1)}")]
         public async Task<ActionResult<MovieResponseDTO>> GetOneAsync(int id)
         {
-            var movie = await _movieService.GetMovieAsync(id);
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var userPlan = await _subscriptionService.GetUserSubscriptionAsync(userId);
+            if(userPlan == null)
+                return Unauthorized();
+
+            var movie = await _movieService.GetMovieAsync(id, Domain.PlanTier.Premium);
             if (movie == null)
                 return NotFound("No movie found");
-            else return Ok(movie);
+
+            var canManageMovies = User.IsInRole("Admin") || User.IsInRole("Manager");
+            if (!canManageMovies && userPlan.TierLevel < movie.RequiredPlanTier)
+            {
+                return StatusCode(StatusCodes.Status403Forbidden, new
+                {
+                    message = $"A {movie.RequiredPlanTier} subscription is required to watch this movie."
+                });
+            }
+
+            return Ok(movie);
         }
         [Authorize]
         [HttpGet("view")]
@@ -35,7 +54,8 @@ namespace MoviesWeb.Server.Controllers
             var parametersDto = _mapper.Map<MovieParamsDTO>(parameters);
             parametersDto.IsPublished = true;
 
-            var (items, totalCount) = await movieService.GetMoviesAsync(parametersDto);
+            
+            var (items, totalCount) = await movieService.GetMoviesAsync(parametersDto, parameters.MaxPlanTier);
             var metadata = new
             {
                 totalCount,

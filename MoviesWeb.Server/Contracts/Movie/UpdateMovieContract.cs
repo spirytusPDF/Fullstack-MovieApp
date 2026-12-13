@@ -1,4 +1,6 @@
-﻿namespace MoviesWeb.Server.Contracts.Movie
+﻿using Domain;
+
+namespace MoviesWeb.Server.Contracts.Movie
 {
     public class UpdateMovieContract
     {
@@ -9,5 +11,6 @@
         public string Duration { get; set; }
         public string? PosterUrl { get; set; }
         public string? MovieUrl { get; set; }
+        public PlanTier RequiredPlanTier { get; set; } = PlanTier.Free;
     }
 }

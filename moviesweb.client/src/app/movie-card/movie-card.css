@@ -61,6 +61,18 @@
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
+.planTierBadge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #5a4b51;
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 14px;
+}
+
 .movieBody {
   padding: 20px;
   display: flex;

@@ -19,13 +19,47 @@ namespace Repositories.Contexts
         public DbSet<MovieSession> Sessions { get; set; }
         public DbSet<RefreshToken> RefreshTokens { get; set; }
 
+        public DbSet<SubscriptionPlan> SubscriptionPlans { get; set; }
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+
 
             base.OnModelCreating(modelBuilder);
 
             modelBuilder.ApplyConfiguration(new RoleConfiguration());
             modelBuilder.ApplyConfiguration(new UserRoleConfiguration());
+
+            //seeding plans
+            modelBuilder.Entity<SubscriptionPlan>().HasData(
+        new SubscriptionPlan
+        {
+            Id = 1,
+            Name = "Free",
+            TierLevel = PlanTier.Free,
+            Price = 0,
+            PriceId = null 
+        },
+        new SubscriptionPlan
+        {
+            Id = 2,
+            Name = "Standard",
+            TierLevel = PlanTier.Standard,
+            Price =5,
+            PriceId = "price_1UlsDjJnlNi8bdy7so8DN4uW"
+        },
+        new SubscriptionPlan
+        {
+            Id = 3,
+            Name = "Premium",
+            TierLevel = PlanTier.Premium,
+            Price = 10,
+            PriceId = "price_1UlsEUJnlNi8bdy7fP5Md4fk"
+        }
+    );
+
+
+            //todo Add fluent apis for subscription plans
 
             //refreshTokens
             modelBuilder.Entity<RefreshToken>().HasIndex(r => r.TokenHash).IsUnique();
@@ -37,6 +71,14 @@ namespace Repositories.Contexts
             modelBuilder.Entity<User>()
             .HasIndex(u => u.Login)
             .IsUnique();
+            modelBuilder.Entity<User>()
+            .HasOne(u => u.Plan)
+            .WithMany()
+            .HasForeignKey(u => u.PlanId)
+            .OnDelete(DeleteBehavior.Restrict);
+            modelBuilder.Entity<User>()
+                .Property(u => u.StripeSubscriptionId)
+                .HasMaxLength(100);
             //movieSession
             modelBuilder.Entity<MovieSession>()
             .HasOne(m => m.Movie)

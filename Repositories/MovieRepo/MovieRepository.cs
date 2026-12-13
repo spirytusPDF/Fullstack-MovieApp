@@ -76,6 +76,7 @@ namespace Repositories.MovieRepo
                     oldMovie.PosterUrl = movie.PosterUrl;
                     oldMovie.MovieUrl = movie.MovieUrl;
                     oldMovie.Duration = movie.Duration;
+                    oldMovie.RequiredPlanTier = movie.RequiredPlanTier;
 
                 }
             }

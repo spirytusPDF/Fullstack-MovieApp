@@ -1,0 +1,73 @@
+<main class="subscriptionPage">
+  <header class="pageHeader">
+    <h1>Subscription plans</h1>
+    <p>Choose the plan that gives you access to the movies you want to watch.</p>
+  </header>
+
+  @if (statusMessage()) {
+    <p class="statusMessage" role="status">{{ statusMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="errorMessage" role="alert">{{ errorMessage() }}</p>
+  }
+
+  @if (isLoading()) {
+    <p class="loadingMessage">Loading your subscription…</p>
+  } @else if (subscription(); as current) {
+    <section class="currentPlan" aria-labelledby="currentPlanTitle">
+      <div>
+        <h2 id="currentPlanTitle">Your current plan</h2>
+        <p class="planName">{{ current.planName }}</p>
+        @if (current.tierLevel > PlanTier.Free && current.expiresAtUtc) {
+          @if (current.cancelAtPeriodEnd) {
+            <p>Access remains active until {{ current.expiresAtUtc | date: 'mediumDate' }}.</p>
+          } @else {
+            <p>Next renewal: {{ current.expiresAtUtc | date: 'mediumDate' }}.</p>
+          }
+        }
+      </div>
+      <div class="subscriptionActions">
+        @if (current.cancelAtPeriodEnd) {
+          <button type="button" (click)="continue()" [disabled]="busyAction() !== null">
+            {{ busyAction() === 'continue' ? 'Updating…' : 'Continue subscription' }}
+          </button>
+        } @else if (current.tierLevel > PlanTier.Free) {
+          <button type="button" class="secondaryButton" (click)="cancel()" [disabled]="busyAction() !== null">
+            {{ busyAction() === 'cancel' ? 'Updating…' : 'Cancel subscription' }}
+          </button>
+        }
+      </div>
+    </section>
+
+    <section class="plansGrid" aria-label="Available subscription plans">
+      @for (plan of plans(); track plan.id) {
+        <article class="planCard" [class.current]="plan.tierLevel === current.tierLevel">
+          <h2>{{ plan.name }}</h2>
+          <p class="planPrice">
+            @if (plan.price === null || plan.price === 0) {
+              Free
+            } @else {
+              {{ plan.price | currency: 'USD' : 'symbol' : '1.0-2' }}<span> / month</span>
+            }
+          </p>
+          <p>
+            @switch (plan.tierLevel) {
+              @case (PlanTier.Free) { Browse the catalog and watch free-plan movies. }
+              @case (PlanTier.Standard) { Watch free and standard-plan movies. }
+              @case (PlanTier.Premium) { Watch all movies and suggest titles for review. }
+            }
+          </p>
+          @if (plan.tierLevel === current.tierLevel) {
+            <span class="currentPlanLabel">Your plan</span>
+          } @else if (plan.tierLevel > PlanTier.Free && current.tierLevel === PlanTier.Free) {
+            <button type="button" (click)="checkout(plan)" [disabled]="busyAction() !== null">
+              {{ busyAction() === 'checkout' ? 'Redirecting…' : 'Choose plan' }}
+            </button>
+          }
+        </article>
+      }
+    </section>
+  }
+
+  <a class="backLink" routerLink="/all">Back to catalog</a>
+</main>

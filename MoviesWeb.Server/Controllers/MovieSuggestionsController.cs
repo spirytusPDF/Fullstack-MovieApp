@@ -1,10 +1,12 @@
 ﻿using AutoMapper;
+using Domain;
 using FluentValidation;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using MoviesWeb.Server.Contracts.Movie;
 using Services;
 using Services.DTOs.Movie;
+using System.Security.Claims;
 using System.Text.Json;
 
 namespace MoviesWeb.Server.Controllers
@@ -15,7 +17,7 @@ namespace MoviesWeb.Server.Controllers
     public class MovieSuggestionsController(MovieService _movieService
         , IValidator<AddMovieContract> _addValidator,
         IValidator<UpdateMovieContract> _updateValidator,
-        IMapper _mapper) : ControllerBase
+        IMapper _mapper, PlanService _subscriptionService) : ControllerBase
     {
         [Authorize(Policy = "PublishPolicy")]
         [HttpGet("view")]
@@ -45,7 +47,7 @@ namespace MoviesWeb.Server.Controllers
         [HttpPost("publish/{id:int:min(1)}")]
         public async Task<IActionResult> PublishMovie([FromRoute] int id)
         {
-            if (await _movieService.GetMovieAsync(id) is null)
+            if (await _movieService.GetMovieAsync(id, Domain.PlanTier.Premium) is null)
                 return NotFound("No movie found");
 
             var res = await _movieService.PublishMovie(id);
@@ -57,9 +59,25 @@ namespace MoviesWeb.Server.Controllers
         [HttpPost("newMovie")]
         public async Task<IActionResult> AddMovie([FromBody] AddMovieContract contract)
         {
+            var userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var userPlan = await _subscriptionService.GetUserSubscriptionAsync(userId);
+            if (userPlan == null)
+                return Unauthorized();
+
+            if (userPlan.TierLevel < PlanTier.Premium)
+            {
+                return StatusCode(403, new
+                {
+                    message = "Make movie suggestions can only users with premium"
+                });
+            }
+
             var valid = _addValidator.Validate(contract);
             if (!valid.IsValid) return BadRequest(valid.Errors);
             var dto = _mapper.Map<MovieCreateDTO>(contract);
+            dto.RequiredPlanTier = PlanTier.Free;
             var res = await _movieService.AddMovieAsync(dto);
             if (!res.IsSucces) return StatusCode(500, res.Message);
             else return Ok();

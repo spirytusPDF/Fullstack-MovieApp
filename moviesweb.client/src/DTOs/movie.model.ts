@@ -2,6 +2,12 @@ import { MovieSortOrder } from "../app/services/movie-service";
 import { CommentResponse } from "./comments.model";
 import { MovieFilterParams } from "./movieFilter.model";
 
+export enum PlanTier {
+    Free = 0,
+    Standard = 1,
+    Premium = 2
+}
+
 export interface MovieAdd{
     title:string,
     description:string,
@@ -10,7 +16,8 @@ export interface MovieAdd{
     rating:number,
     duration:string,
     posterUrl:string | null,
-    movieUrl:string | null
+    movieUrl:string | null,
+    requiredPlanTier?: PlanTier
 }
 export interface MovieUpdate{
     description:string,
@@ -19,7 +26,8 @@ export interface MovieUpdate{
     rating:number,
     duration:string,
     posterUrl:string | null,
-    movieUrl:string | null
+    movieUrl:string | null,
+    requiredPlanTier: PlanTier
 }
 
 export interface MovieResponse{
@@ -33,6 +41,7 @@ export interface MovieResponse{
     posterUrl:string | null,
     movieUrl:string | null,
     isPublished:boolean,
+    requiredPlanTier: PlanTier,
     movieComments:CommentResponse[]
 }
 

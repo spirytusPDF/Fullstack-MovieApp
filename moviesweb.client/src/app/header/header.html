@@ -40,6 +40,7 @@
         @if (!isMinimalHeaderPage) {
           <a class="header-button" routerLink="/sessions">Sessions</a>
           <a class="header-button" routerLink="/tmdb">TMDB Catalog</a>
+          <a class="header-button" routerLink="/subscription">Plans</a>
           <button (click)="openAddMovieModal()">Add a movie</button>
         }
         @if (isAdmin) {

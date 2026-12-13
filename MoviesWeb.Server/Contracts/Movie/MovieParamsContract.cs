@@ -1,4 +1,6 @@
-﻿namespace MoviesWeb.Server.Contracts.Movie
+﻿using Domain;
+
+namespace MoviesWeb.Server.Contracts.Movie
 {
     public class MovieParamsContract
     {
@@ -11,6 +13,7 @@
         public double? Rating { get; set; }
         public string? Sort { get; set; }
         public bool? IsPublished { get; set; }
+        public PlanTier MaxPlanTier {  get; set; } = PlanTier.Premium;
 
         public int? Page { get; set; }
         public int? PageSize { get; set; }

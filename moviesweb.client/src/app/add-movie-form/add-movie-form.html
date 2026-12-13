@@ -10,6 +10,14 @@
         {{ errorMessage }}
       </div>
     }
+    @if (!canManageMovies && isCheckingSubscription()) {
+      <p role="status">Checking your subscription plan...</p>
+    } @else if (!canManageMovies && !canSubmitMovie) {
+      <div class="errorBanner">
+        A Premium subscription is required to suggest a movie.
+        <a routerLink="/subscription">View plans</a>
+      </div>
+    }
 
     <form [formGroup]="movieForm" (ngSubmit)="onSubmit()" class="movieForm">
       
@@ -107,6 +115,17 @@
         }
       </div>
 
+      @if (canManageMovies) {
+        <div class="formGroup">
+          <label for="requiredPlanTier" class="formLabel">Required plan</label>
+          <select id="requiredPlanTier" formControlName="requiredPlanTier" class="formInput">
+            <option [ngValue]="PlanTier.Free">Free</option>
+            <option [ngValue]="PlanTier.Standard">Standard</option>
+            <option [ngValue]="PlanTier.Premium">Premium</option>
+          </select>
+        </div>
+      }
+
       <div class="formGroup">
         <label for="posterUrl" class="formLabel">Poster (URL)</label>
         <input 
@@ -132,13 +151,15 @@
         <button type="button" class="btn btnSecondary" (click)="onCancel()" [disabled]="isSubmitting">
           Cancel
         </button>
-        <button type="submit" class="btn btnPrimary" [disabled]="isSubmitting">
-          @if (isSubmitting) {
-            Saving...
-          } @else {
-            Save
-          }
-        </button>
+        @if (canSubmitMovie && !isCheckingSubscription()) {
+          <button type="submit" class="btn btnPrimary" [disabled]="isSubmitting">
+            @if (isSubmitting) {
+              Saving...
+            } @else {
+              Save
+            }
+          </button>
+        }
       </div>
 
     </form>

@@ -1,5 +1,6 @@
 ﻿using Repositories.CommentsRepo;
 using Repositories.MovieRepo;
+using Repositories.PlanRepo;
 using Repositories.RefreshTokenRepo;
 using Repositories.SessionsRepo;
 using Services;
@@ -16,6 +17,7 @@ namespace MoviesWeb.Server.ServiceExtensions
             service.AddTransient<ICommentsRepository, CommentRepository>();
             service.AddTransient<ISessionsRepository, SessionsRepository>();
             service.AddTransient<IRefreshTokenRepository, RefreshTokenRepository>();
+            service.AddTransient<IPlanRepository, PlanRepository>();
 
             service.AddTransient<MovieService>();
             service.AddTransient<IdentityAuthService>();
@@ -24,8 +26,10 @@ namespace MoviesWeb.Server.ServiceExtensions
             service.AddScoped<IJwtTokenService, JwtTokenGenerator>();
             service.AddTransient<UserService>();
             service.AddTransient<TmdbService>();
+            service.AddTransient<PlanService>();
 
             service.AddHostedService<TokenCleanupService>();
+
 
             return service;
         }

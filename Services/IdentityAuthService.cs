@@ -27,6 +27,8 @@ namespace Services
             IdentityResult result;
             try
             {
+                user.PlanId = 1;
+                user.PlanExpiresAtUtc = null;
                 result = await _userManager.CreateAsync(user, password);
             }
             catch (Exception ex)

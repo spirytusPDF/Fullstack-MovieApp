@@ -1,4 +1,5 @@
-﻿using Services.DTOs.Comments;
+﻿using Domain;
+using Services.DTOs.Comments;
 
 namespace Services.DTOs.Movie
 {
@@ -14,6 +15,7 @@ namespace Services.DTOs.Movie
         public string? PosterUrl { get; set; }
         public string? MovieUrl { get; set; }
         public bool IsPublished { get; set; }
+        public PlanTier RequiredPlanTier { get; set; } = PlanTier.Free;
 
         public List<CommentResponseDTO>? MovieComments { get; set; }
     }

@@ -1,5 +1,11 @@
 ﻿namespace Domain
 {
+    public enum PlanTier
+    {
+        Free = 0,
+        Standard = 1,
+        Premium = 2
+    }
     public class Movie
     {
         public int Id { get; set; }
@@ -18,6 +24,7 @@
 
         public List<MovieComment>? MovieComments { get; set; }
         public List<MovieSession>? Sessions { get; set; }
+        public PlanTier RequiredPlanTier { get; set; } = PlanTier.Free;
 
     }
 }

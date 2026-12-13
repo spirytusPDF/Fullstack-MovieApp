@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using MoviesWeb.Server.ServiceExtensions;
 using Repositories.Contexts;
 using Serilog;
+using Stripe;
 var builder = WebApplication.CreateBuilder(args);
 
 
@@ -31,6 +32,8 @@ builder.Services.AddSerilog((context, configuration) =>
         .ReadFrom.Services(context)
         .Enrich.FromLogContext();
 }, preserveStaticLogger: false);
+
+StripeConfiguration.ApiKey = builder.Configuration["Stripe:SecretKey"];
 
 var app = builder.Build();
 

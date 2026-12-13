@@ -61,7 +61,9 @@ namespace Services.Helpers
                 else
                 {
                     var targetType = Nullable.GetUnderlyingType(propertyAcess.Type) ?? propertyAcess.Type;
-                    var convertedValue = Convert.ChangeType(value, targetType);
+                    var convertedValue = targetType.IsEnum
+                ? Enum.ToObject(targetType, value)
+                : Convert.ChangeType(value, targetType);
                     var valueConstant = Expression.Constant(convertedValue, propertyAcess.Type);
 
                     comparison = Expression.Equal(propertyAcess, valueConstant);
@@ -72,6 +74,7 @@ namespace Services.Helpers
 
 
             }
+            
 
             if (result == null) return x => true;
 

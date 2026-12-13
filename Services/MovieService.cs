@@ -1,5 +1,6 @@
 ﻿using AutoMapper;
 using Domain;
+using Microsoft.AspNet.Identity;
 using Microsoft.EntityFrameworkCore;
 using Repositories.MovieRepo;
 using Repositories.Queries;
@@ -55,17 +56,18 @@ namespace Services
         }
 
 
-        public async Task<MovieResponseDTO?> GetMovieAsync(int id)
+        public async Task<MovieResponseDTO?> GetMovieAsync(int id, PlanTier userTier)
         {
             var movie = await _movieRepository.GetOneAsync(id);
             if (movie is null) return null;
 
-            return _mapper.Map<MovieResponseDTO>(movie);
+            if (userTier >= movie.RequiredPlanTier)
+                return _mapper.Map<MovieResponseDTO>(movie);
+            else return null;
         }
 
-        public async Task<Tuple<List<MovieResponseDTO>, int>> GetMoviesAsync(MovieParamsDTO parameters)
+        public async Task<Tuple<List<MovieResponseDTO>, int>> GetMoviesAsync(MovieParamsDTO parameters, PlanTier maxTier = PlanTier.Premium)
         {
-
             var parametersOrg = _mapper.Map<MovieParameters>(parameters);
             if (parameters.Page == null || parameters.Page <= 0) parametersOrg.Page = 1;
             if (parameters.PageSize == null || parameters.PageSize <= 0) parametersOrg.PageSize = 10;
@@ -77,13 +79,15 @@ namespace Services
                 (EF.Functions.Like(x.Title, $"%{parametersOrg.Key}%") ||
                 EF.Functions.Like(x.Genre, $"%{parametersOrg.Key}%") ||
                 EF.Functions.Like(x.Description, $"%{parametersOrg.Key}%")) &&
-                (!parametersOrg.IsPublished.HasValue || x.IsPublished == parametersOrg.IsPublished.Value),
+                (!parametersOrg.IsPublished.HasValue || x.IsPublished == parametersOrg.IsPublished.Value) &&
+                x.RequiredPlanTier<=maxTier,
                 parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
 
                 return new(_mapper.Map<List<MovieResponseDTO>>(moviesByKey.Item1), moviesByKey.Item2);
             }
 
             var filter = await ExpressionFilterBuilder.BuildFilter<Movie, MovieParameters>(parametersOrg);
+           
             var movies = await _movieRepository.GetPagedMoviesAsync(filter, parametersOrg.Page, parametersOrg.PageSize, parametersOrg.Sort);
             return new(_mapper.Map<List<MovieResponseDTO>>(movies.Item1), movies.Item2);
         }

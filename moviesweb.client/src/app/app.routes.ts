@@ -13,6 +13,7 @@ import { UpdateUserForm } from './update-user-form/update-user-form';
 import { AdminUsers } from './admin-users/admin-users';
 import { TmdbCatalog } from './tmdb-catalog/tmdb-catalog';
 import { TmdbMovieDisplay } from './tmdb-movie-display/tmdb-movie-display';
+import { SubscriptionPage } from './subscription-page/subscription-page';
 
 const requireAuth: CanActivateFn = () => {
   const authService = inject(AuthService);
@@ -44,6 +45,7 @@ export const routes: Routes = [
   { path: 'register', component: RegisterForm },
   { path: 'login', component: LoginForm },
   { path: 'updateUser', component: UpdateUserForm, canActivate: [requireAuth] },
+  { path: 'subscription', component: SubscriptionPage, canActivate: [requireAuth] },
   { path: 'admin/users', component: AdminUsers, canActivate: [requireAdmin] },
   { path: 'all', component: Cathalog, canActivate: [requireAuth] },
   { path: 'tmdb', component: TmdbCatalog, canActivate: [requireAuth] },

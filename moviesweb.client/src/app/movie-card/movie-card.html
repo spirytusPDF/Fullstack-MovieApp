@@ -9,6 +9,11 @@
             </div>
           }
           <div class="ratingBadge">{{ movie.rating | number: '1.0-1' }}</div>
+          @if (movie.requiredPlanTier > PlanTier.Free) {
+            <div class="planTierBadge">
+              {{ movie.requiredPlanTier === PlanTier.Premium ? 'Premium' : 'Standard' }}
+            </div>
+          }
         </div>
         </a>
 
@@ -27,11 +32,9 @@
           <p class="movieDescription">{{ movie.description }}</p>
 
           <div class="movieActions">
-            @if (movie.movieUrl) {
-              <a [href]="movie.movieUrl" target="_blank" class="watchBtn">
-                Watch Movie
-              </a>
-            }
+            <a [routerLink]="['/', movie.id]" class="watchBtn">
+              Watch Movie
+            </a>
           </div>
 
           <div class="commentsSection">

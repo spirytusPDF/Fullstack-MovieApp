@@ -7,6 +7,9 @@
   } @else if (errorMessage) {
     <div class="statusCard errorCard">
       <p class="errorMessage">{{ errorMessage }}</p>
+      @if (accessDenied()) {
+        <a class="btn btnPrimary" routerLink="/subscription">View plans</a>
+      }
       <button class="btn btnSecondary" (click)="loadMovie()">Try again</button>
     </div>
   } @else if (movie(); as currentMovie) {
@@ -63,6 +66,14 @@
                 Movie URL
                 <input class="commentInput" type="url" formControlName="movieUrl" />
               </label>
+              <label>
+                Required plan
+                <select class="commentInput" formControlName="requiredPlanTier">
+                  <option [ngValue]="PlanTier.Free">Free</option>
+                  <option [ngValue]="PlanTier.Standard">Standard</option>
+                  <option [ngValue]="PlanTier.Premium">Premium</option>
+                </select>
+              </label>
               @if (editError()) {
                 <p class="errorMessage">{{ editError() }}</p>
               }
@@ -80,6 +91,11 @@
               <span class="yearTag">{{ currentMovie.releaseYear }}</span>
               @if (currentMovie.duration) {
                 <span class="yearTag">Runtime: {{ currentMovie.duration }}</span>
+              }
+              @if (currentMovie.requiredPlanTier > PlanTier.Free) {
+                <span class="yearTag">
+                  {{ currentMovie.requiredPlanTier === PlanTier.Premium ? 'Premium' : 'Standard' }} plan required
+                </span>
               }
             </div>
             <p class="movieDescription">{{ currentMovie.description }}</p>
