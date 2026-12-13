@@ -6,6 +6,7 @@ See https://gitdiagram.com/spirytuspdf/fullstack-movieapp
 
 ## Key Features
 * **Authentication & Authorization:** All implemented using Identity core, role seeding and JWT token standard.
+* **Subscription Plans:** Stripe API / Stripe Webhooks.
 * **Dynamic Filtering & Search:** Multi-criteria querying powered by custom LINQ Expression Trees.
 * **Pagination & Sorting:** Server-side paging and sorting for large movie and review datasets.
 * **Clean Architecture & Mapping:** The project is built with a strict structure to completely avoid antipatterns and uses SOLID principles.
@@ -52,5 +53,17 @@ P.S. Angular frontend was 50/50 made by hands. I established base and added spec
 
 4. Make sure both server and client are running as the startup projects.
 
+
+   ### Local Setup for Stripe
+To test payments and webhooks locally:
+1. Add your Stripe credentials to `appsettings.Development.json` or User Secrets:
+   ```json
+   "Stripe": {
+     "SecretKey": "sk_test_...",
+     "WebhookSecret": "whsec_..."
+   }
+Forward webhook events to your local API using the Stripe CLI:
+ ```bash
+stripe listen --forward-to https://localhost:<PORT>/api/subscriptions/webhook
 
    
